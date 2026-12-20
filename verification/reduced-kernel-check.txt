@@ -1,0 +1,7 @@
+Successful commands (Lean 4.24.0, mathlib v4.24.0):
+lake env lean --trust=0 -o .lake/build/lib/lean/StrictHomogeneity/InternalReducedFO.olean StrictHomogeneity/InternalReducedFO.lean
+lake env lean --trust=0 -o .lake/build/lib/lean/StrictHomogeneity.olean StrictHomogeneity.lean
+lake env lean --trust=0 FinalAudit.lean
+python3 scripts/audit.py
+Each completed successfully. InternalReducedFO.log is empty because the module produced no diagnostics.
+See FinalAudit.log and audit-summary.txt for actual axiom results.

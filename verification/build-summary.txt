@@ -1,0 +1,9 @@
+Lean toolchain: leanprover/lean4:v4.24.0
+Baseline: 83 modules checked at trust=0 in the successful full verification (unchanged Lean sources).
+Reduced-language update: InternalReducedFO.lean checked with lean --trust=0 (exit 0).
+Aggregate import and FinalAudit.lean checked with lean --trust=0 (exit 0).
+Total project modules covered: 84 (83 unchanged + 1 new).
+Audited declarations: 113 (100 prior + 13 new).
+Updated endpoint axiom allowlist, source and log audit: PASS (exit 0).
+No sorryAx, custom axioms, sorry or admit in checked project declarations/source.
+The baseline full-verify.log is historical; the new module, aggregate and audit were checked separately.
