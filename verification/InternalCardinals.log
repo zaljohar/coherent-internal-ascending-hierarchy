@@ -1,3 +1,0 @@
-StrictHomogeneity/InternalCardinals.lean:184:8: warning: unused variable `g`
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`

@@ -1,5 +1,0 @@
-Lean toolchain: leanprover/lean4:v4.24.0
-Modules checked at trust=0: 83
-Audited declarations: 100
-Full repository verification: PASS (exit code 0).
-No sorryAx, custom axioms, sorry or admit in checked project declarations/source.

@@ -1,4 +1,0 @@
-'StrictHomogeneity.Marked.Exact.boffa_to_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StrictHomogeneity.Marked.Exact.interpret_model' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StrictHomogeneity.Marked.Exact.boffa_to_marked_and_NF' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StrictHomogeneity.Marked.Exact.interpreted_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
