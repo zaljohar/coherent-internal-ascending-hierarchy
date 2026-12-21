@@ -5,22 +5,56 @@ open DefinableMaps CoherentTagged Untagged Marked
 variable {M : Type} [Nonempty M] {E : M → M → Prop} (K : ZFKit E)
 
 noncomputable def w := K.natDomain.w
-noncomputable def L := full K (full K (w K))
+/-- A transitive buffer enclosing the chosen source bound and all naturals. -/
+noncomputable def buffer := Classical.choose (K.union (pair K.pair K.bound (w K)))
+theorem buffer_mem (x : M) : E x (buffer K) ↔ E x K.bound ∨ E x (w K) := by
+  rw [buffer,Classical.choose_spec (K.union (pair K.pair K.bound (w K))) x]
+  constructor
+  · rintro ⟨y,hy,hx⟩
+    rcases (pair_mem K.pair _ _ y).1 hy with rfl|rfl
+    · exact Or.inl hx
+    · exact Or.inr hx
+  · rintro (h|h)
+    · exact ⟨K.bound,(pair_mem K.pair _ _ _).2 (Or.inl rfl),h⟩
+    · exact ⟨w K,(pair_mem K.pair _ _ _).2 (Or.inr rfl),h⟩
 
 theorem trans_w {x y : M} (hx : E x (w K)) (hy : E y x) : E y (w K) :=
   K.natDomain.members_nat hx y hy
+theorem buffer_trans {x y : M} (hx : E x (buffer K)) (hy : E y x) : E y (buffer K) :=
+  (buffer_mem K y).2 (((buffer_mem K x).1 hx).elim
+    (fun h => Or.inl (K.bound_trans x y h hy)) (fun h => Or.inr (trans_w K h hy)))
 
 theorem trans_power {a : M} (ha : ∀ x y, E x a → E y x → E y a) :
     ∀ x y, E x (full K a) → E y x → E y (full K a) := by
   intro x y hx hy
   exact (full_spec K _ _).2 (fun z hz => ha y z ((full_spec K _ _).1 hx y hy) hz)
 
-theorem w_in_L : E (w K) (L K) :=
-  (full_spec K _ _).2 (fun x hx => (full_spec K _ _).2 (fun y hy => trans_w K hx hy))
+noncomputable def bufferPlus := K.succ (buffer K)
+noncomputable def safe := full K (bufferPlus K)
+noncomputable def L := full K (safe K)
 
+theorem bufferPlus_trans : ∀ x y, E x (bufferPlus K) → E y x → E y (bufferPlus K) := by
+  intro x y hx hy
+  apply (K.succ_mem _ _).2
+  rcases (K.succ_mem _ _).1 hx with h|rfl
+  · exact Or.inl (buffer_trans K h hy)
+  · exact Or.inl hy
+
+theorem safe_trans : ∀ x y, E x (safe K) → E y x → E y (safe K) :=
+  trans_power K (bufferPlus_trans K)
+theorem L_trans : ∀ x y, E x (L K) → E y x → E y (L K) :=
+  trans_power K (safe_trans K)
+
+theorem nat_in_bufferPlus {x : M} (hx : E x (w K)) : E x (bufferPlus K) :=
+  (K.succ_mem _ _).2 (Or.inl ((buffer_mem K x).2 (Or.inr hx)))
+theorem safe_in_L {x : M} (hx : E x (safe K)) : E x (L K) :=
+  (full_spec K _ _).2 (fun y hy => safe_trans K x y hx hy)
+theorem bufferPlus_in_safe {x : M} (hx : E x (bufferPlus K)) : E x (safe K) :=
+  (full_spec K _ _).2 (fun y hy => bufferPlus_trans K x y hx hy)
+theorem w_in_L : E (w K) (L K) :=
+  (full_spec K _ _).2 (fun x hx => bufferPlus_in_safe K (nat_in_bufferPlus K hx))
 theorem nat_in_L {n : M} (hn : E n (w K)) : E n (L K) :=
-  (full_spec K _ _).2 (fun x hx => (full_spec K _ _).2 (fun y hy =>
-    trans_w K (trans_w K hn hx) hy))
+  safe_in_L K (bufferPlus_in_safe K (nat_in_bufferPlus K hn))
 
 theorem ord_in_L {n m : M} (hn : E n (w K)) (hm : E m (w K)) :
     E (ordered K.pair n m) (L K) := by
@@ -28,10 +62,10 @@ theorem ord_in_L {n m : M} (hn : E n (w K)) (hm : E m (w K)) :
   intro x hx
   rcases (pair_mem K.pair _ _ _).1 hx with h|h
   · rw [h]
-    exact (full_spec K _ _).2 (fun y hy => ((sing_mem K.pair _ _).1 hy).symm ▸ hn)
+    exact (full_spec K _ _).2 (fun y hy => ((sing_mem K.pair _ _).1 hy).symm ▸ nat_in_bufferPlus K hn)
   · rw [h]
     exact (full_spec K _ _).2 (fun y hy => ((pair_mem K.pair _ _ _).1 hy).elim
-      (fun h => h.symm ▸ hn) (fun h => h.symm ▸ hm))
+      (fun h => h.symm ▸ nat_in_bufferPlus K hn) (fun h => h.symm ▸ nat_in_bufferPlus K hm))
 
 noncomputable def code (n m : M) := pair K.pair (L K) (ordered K.pair n m)
 
@@ -42,7 +76,7 @@ theorem code_ne_zero (n m : M) : code K n m ≠ K.zero :=
   exact K.zero_spec _ (he ▸ hm)
 
 theorem code_out {n m : M} : ¬ E (code K n m) (L K) :=
-  fun h => K.no_self _ (trans_power K (trans_power K (fun x y => trans_w K)) _ _ h
+  fun h => K.no_self _ (L_trans K _ _ h
     ((pair_mem K.pair _ _ _).2 (Or.inl rfl)))
 
 theorem code_ne_L (n m : M) : code K n m ≠ L K :=
@@ -307,7 +341,7 @@ theorem lower_noC {x : M} (hx : E x (lower K)) : ¬ C K x := by
 theorem lower_trans {x y : M} (hx : E x (lower K)) (hy : E y x) : E y (lower K) := by
   apply (K.succ_mem _ _).2
   rcases (K.succ_mem _ _).1 hx with hx|rfl
-  · exact Or.inl (trans_power K (trans_power K (fun x y => trans_w K)) _ _ hx hy)
+  · exact Or.inl (L_trans K _ _ hx hy)
   · exact Or.inl hy
 
 theorem changed_lower {x y : M} (hx : h K x ≠ x) (hy : R K y x) : E y (lower K) := by

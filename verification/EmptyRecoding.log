@@ -1,24 +1,9 @@
-StrictHomogeneity/EmptyRecoding.lean:19:27: warning: unused variable `x`
+StrictHomogeneity/EmptyRecoding.lean:55:27: warning: unused variable `x`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-StrictHomogeneity/EmptyRecoding.lean:19:60: warning: unused variable `y`
+StrictHomogeneity/EmptyRecoding.lean:278:58: warning: unused variable `hn`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-StrictHomogeneity/EmptyRecoding.lean:22:27: warning: unused variable `x`
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-StrictHomogeneity/EmptyRecoding.lean:22:60: warning: unused variable `y`
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-StrictHomogeneity/EmptyRecoding.lean:45:58: warning: unused variable `x`
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-StrictHomogeneity/EmptyRecoding.lean:45:60: warning: unused variable `y`
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-StrictHomogeneity/EmptyRecoding.lean:244:58: warning: unused variable `hn`
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-StrictHomogeneity/EmptyRecoding.lean:244:63: warning: unused variable `hm`
+StrictHomogeneity/EmptyRecoding.lean:278:63: warning: unused variable `hm`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`

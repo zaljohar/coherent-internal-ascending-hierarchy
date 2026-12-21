@@ -19,16 +19,40 @@ theorem e_inj : Function.Injective (e K) :=
 
 theorem e_ne_zero (n : ℕ) : e K n ≠ K.zero := code_ne_zero K _ _
 
-noncomputable def baseMap (x : M) := g K (tag K x)
+noncomputable def baseTag (x : M) := pair K.pair K.zero (pair K.pair (buffer K) x)
+noncomputable def baseMap (x : M) := g K (baseTag K x)
+
+theorem baseInner_ne_zero (x : M) : pair K.pair (buffer K) x ≠ K.zero :=
+  fun h => K.zero_spec _ (h ▸ (pair_mem K.pair _ _ _).2 (Or.inl rfl))
+
+theorem fixed_pair_inj (b : M) : Function.Injective (pair K.pair b) := by
+  intro x y h
+  have hx := (pair_mem K.pair b y x).1 (h ▸ (pair_mem K.pair b x x).2 (Or.inr rfl))
+  rcases hx with hx|hx
+  · have hy := (pair_mem K.pair b x y).1 (h.symm ▸ (pair_mem K.pair b y y).2 (Or.inr rfl))
+    rcases hy with hy|hy
+    · exact hx.trans hy.symm
+    · exact hy.symm
+  · exact hx
+
+theorem baseTag_inj : Function.Injective (baseTag K) :=
+  (fixed_pair_inj K K.zero).comp (fixed_pair_inj K (buffer K))
+
+theorem def_baseTag : DefMap E (baseTag K) := by
+  apply def_congr (def_ex (def_and (def_pair K.pair K.ext (.constant (buffer K)) (.var 0) (.var 2))
+    (def_pair K.pair K.ext (.constant K.zero) (.var 2) (.var 1))))
+  intro v
+  change (∃ z, pair K.pair (buffer K) (v 0) = z ∧ pair K.pair K.zero z = v 1) ↔ baseTag K (v 0) = v 1
+  simp [baseTag]
 
 theorem def_baseMap : DefMap E (baseMap K) := by
-  apply def_congr (def_ex (def_and (def_rel_apply (def_tag K) (.var 0) (.var 2))
+  apply def_congr (def_ex (def_and (def_rel_apply (def_baseTag K) (.var 0) (.var 2))
     (def_rel_apply (def_g K) (.var 2) (.var 1))))
   intro v
-  change (∃ z, tag K (v 0) = z ∧ g K z = v 1) ↔ _
+  change (∃ z, baseTag K (v 0) = z ∧ g K z = v 1) ↔ baseMap K (v 0) = v 1
   simp [baseMap]
 
-theorem baseMap_inj : Function.Injective (baseMap K) := (g_inj K).comp (tag_inj K)
+theorem baseMap_inj : Function.Injective (baseMap K) := (g_inj K).comp (baseTag_inj K)
 theorem baseMap_haszero (x : M) : R K K.zero (baseMap K x) :=
   (r_represent K _ _).2 ((pair_mem K.pair _ _ _).2 (Or.inl rfl))
 

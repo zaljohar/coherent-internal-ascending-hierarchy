@@ -8,3 +8,9 @@ import StrictHomogeneity.InternalExactFO
 import StrictHomogeneity.InternalInterpretation
 
 import StrictHomogeneity.InternalReducedFO
+import StrictHomogeneity.RankSemantics
+import StrictHomogeneity.InternalSimpleFO
+
+import StrictHomogeneity.InternalTCObstruction
+
+import StrictHomogeneity.InternalTCConsistency

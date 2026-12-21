@@ -24,6 +24,8 @@ structure ZFKit (E : M → M → Prop) where
   zero_spec : ∀ x, ¬ E x zero
   foundation : ∀ a, (∃ x, E x a) → ∃ y, E y a ∧ ∀ x, E x y → ¬ E x a
   inf : ∃ a, E zero a ∧ ∀ x, E x a → ∃ y, E y a ∧ CoherentTagged.Successor E x y
+  bound : M
+  bound_trans : ∀ x y, E x bound → E y x → E y bound
 
 theorem kit_of_ZF [Nonempty M] (hZF : ∀ φ ∈ ExactZF.ZF, φ.eval E Empty.elim Fin.elim0) :
     Nonempty (ZFKit E) := by
@@ -39,7 +41,7 @@ theorem kit_of_ZF [Nonempty M] (hZF : ∀ φ ∈ ExactZF.ZF, φ.eval E Empty.eli
     paramReplacement_of_pure (pureReplacement_of_axioms ExactZF.ZFplus ExactZF.plus_source.2.2.2.2
       (ExactZF.exact_to_plus hZF)),
     zero,hz,(eval_foundationSentence (E := E)).1 (hZF _ ExactZF.Axiom.foundation),
-    ⟨a,hzz ▸ hza,ha⟩⟩⟩
+    ⟨a,hzz ▸ hza,ha⟩,zero,fun x _ hx _ => False.elim (hz x hx)⟩⟩
 
 namespace ZFKit
 variable (K : ZFKit E)

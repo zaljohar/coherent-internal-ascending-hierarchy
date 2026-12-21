@@ -155,3 +155,67 @@
 'StrictHomogeneity.RealEmpty.InternalReduced.satisfiable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StrictHomogeneity.RealEmpty.InternalReduced.reduced_to_NF' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StrictHomogeneity.RealEmpty.InternalReduced.end_to_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.Marked.Rank.rankCmp_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.Marked.Rank.eval_historyF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.Marked.Rank.histories_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.Marked.Rank.level_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.Marked.Rank.ordinal_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.Marked.Rank.level_exists_unique_of_ZF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.Marked.Rank.transitive_container' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.Marked.Rank.rank_exists_unique_of_ZF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.Marked.Rank.mem_level_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.Marked.Rank.rankCmp_iff_rank_mem_of_ZF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.Marked.Rank.rankCmp_ordinary_of_ZF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalSimple.eval_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalSimple.predecessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalSimple.successor_inj' depends on axioms: [Classical.choice]
+'StrictHomogeneity.RealEmpty.InternalSimple.shift_injective' depends on axioms: [propext, Classical.choice]
+'StrictHomogeneity.RealEmpty.InternalSimple.shift_coherence' does not depend on any axioms
+'StrictHomogeneity.RealEmpty.InternalSimple.shift_tier' depends on axioms: [propext]
+'StrictHomogeneity.RealEmpty.InternalSimple.shift_empty' does not depend on any axioms
+'StrictHomogeneity.RealEmpty.InternalSimple.complete_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalSimple.simplify_core' does not depend on any axioms
+'StrictHomogeneity.RealEmpty.InternalSimple.simpler_to_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalSimple.old_to_simpler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalSimple.models_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalSimple.satisfiable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalSimple.interprets_NF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalSimple.boffa_to_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalSimple.simple_to_NF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalSimple.end_to_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalTCObstruction.eval_hierarchy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalTCObstruction.empty_descendant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalTCObstruction.predecessor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalTCObstruction.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalTCObstruction.inconsistent_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalTCObstruction.no_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalTCObstruction.unsatisfiable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StrictHomogeneity.RealEmpty.baseMap_eq_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.RealEmpty.base_out_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.RealEmpty.base_sub_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.RealEmpty.all_out_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.RealEmpty.lower_tier_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.RealEmpty.tier_member_container' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.RealEmpty.internal_tc_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.RealEmpty.final_tc_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.RealEmpty.recoded_empty_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.RealEmpty.final_empty_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalTCConsistency.final_realize' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalTCConsistency.boffa_to_revised' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalTCConsistency.boffa_to_revised_hierarchy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

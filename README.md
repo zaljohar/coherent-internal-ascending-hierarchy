@@ -1,3 +1,29 @@
+# Internally Indexed Coherent Ascending Power Hierarchy: transitive exclusion
+
+**Current result:** relative consistency of the corrected theory, including transitive membership exclusion at every internal natural index and a unique genuine empty set outside the tiers in addition to distinct tier urelements.
+
+The exact revised theory and its satisfiability proof are in
+[InternalTCConsistency.lean](StrictHomogeneity/InternalTCConsistency.lean).
+The main endpoint is `InternalTCConsistency.boffa_to_revised`;
+`InternalTCConsistency.boffa_to_revised_hierarchy` additionally returns a
+hierarchy witness with an NF interpretation in the very same model.
+See [TC-CONSISTENCY.md](TC-CONSISTENCY.md) for the construction and
+[verification/TC-CONSISTENCY-VERIFICATION.md](verification/TC-CONSISTENCY-VERIFICATION.md)
+for the verification scope.
+
+The earlier inconsistent proposal exhausted *all* memberless objects by
+positive-tier urelements; its negative result remains in
+`InternalTCObstruction.lean`. The current theory permits the genuine empty
+set outside every tier. All other transition clauses and Foundation are
+retained, with nonempty extensionality. The signature remains FO(∈, =, F).
+
+The paper and TeX under `paper/` are historical, describing the preceding
+theory and the obstruction, not the new positive proof. The remainder of
+this README documents the preceding simplified theory (which is also
+retained and verified).
+
+---
+
 # Internally Indexed Coherent Ascending Power Hierarchy
 
 **Exact language: FO(∈, =, F). Relative consistency from Boffa–ZF; direct interpretation of full NF.**
@@ -9,11 +35,14 @@ set-coded graphs, existentially quantified together with their index set.
 The coherent shift covers every internal natural number, including
 nonstandard indices.
 
-The literal reduced theory is defined in
+The primary theory is defined in
+[InternalSimpleFO.lean](StrictHomogeneity/InternalSimpleFO.lean).
+It has exactly the same models as the earlier
+[seventeen-clause theory](REDUCED-17-PRESENTATION.md) defined in
 [InternalReducedFO.lean](StrictHomogeneity/InternalReducedFO.lean).
-It is satisfiable if and only if the auxiliary-expanded theory is
-satisfiable. Every model of the reduced theory interprets full NF using
-its own membership and F.
+The equivalence keeps the carrier, membership, shift, and existential
+witnesses unchanged. Every model interprets full NF using its own
+membership and F with a chosen initial-tier parameter.
 
 ## Source and main theorem
 
@@ -77,47 +106,50 @@ F-Replacement or Choice axiom is assumed.
 
 ### Axiom 10. Internally indexed coherent hierarchy
 
-One sentence with four shared witnesses:
+One finite sentence with four shared witnesses:
 
 $$
-\exists z\exists w\exists g\exists h\;\bigwedge_{i=1}^{17} C_i(z,w,g,h).
+\exists z\exists w\exists g\exists h\;\bigwedge_{i=1}^{10} S_i(z,w,g,h).
 $$
 
-The conjunction is finite. Its exact clauses are:
+Use the guard
+T(n,m,p,q,e) = I(n) ∧ I(m) ∧ Succ(n,m) ∧ P_g(n,p) ∧ P_g(m,q) ∧ E_h(m,e).
+Each guarded clause is universally quantified over all five guard variables.
 
 | Clause | Name | Formula |
 | --- | --- | --- |
-| C1 | Chosen zero | ¬NE(z) |
-| C2 | Inductivity | Ind_z(w) |
-| C3 | Leastness | ∀a(Ind_z(a) → Sub(w,a)) |
-| C4 | Successor closure | ∀n(I(n) → ∃m(I(m) ∧ Succ(n,m))) |
-| C5 | Successor injectivity | ∀n,m,k((I(n) ∧ I(m) ∧ I(k) ∧ Succ(n,k) ∧ Succ(m,k)) → n = m) |
-| C6 | Zero is not a successor | ∀n(I(n) → ¬Succ(n,z)) |
-| C7 | Predecessor | ∀m(J(m) → ∃n(I(n) ∧ Succ(n,m))) |
-| C8 | Tier graph domain | ∀t(t ∈ g → ∃n,p(I(n) ∧ Ord(t,n,p))) |
-| C9 | Empty graph domain | ∀t(t ∈ h → ∃n,e(J(n) ∧ Ord(t,n,e))) |
-| C10 | Tier evaluation | ∀n(I(n) → ∃!p P_g(n,p)) |
-| C11 | Empty evaluation | ∀n(J(n) → ∃!e E_h(n,e)) |
-| C12 | Genuine emptiness | ∀n,e((J(n) ∧ E_h(n,e)) → ¬NE(e)) |
-| C13 | Distinct empties | ∀n,m,e((J(n) ∧ J(m) ∧ E_h(n,e) ∧ E_h(m,e)) → n = m) |
-| C14 | Disjoint tiers | ∀n,m,p,q,x((I(n) ∧ I(m) ∧ P_g(n,p) ∧ P_g(m,q) ∧ x ∈ p ∧ x ∈ q) → n = m) |
-| C15 | Successor power and shift | ∀n,m,p,q,e(T(n,m,p,q,e) → B(p,q,e)), defined below |
-| C16 | Outside fixed | ∀x(¬∃n,p(I(n) ∧ P_g(n,p) ∧ x ∈ p) → F(x) = x) |
-| C17 | Empty shift | ∀n,m,e,d((J(n) ∧ J(m) ∧ Succ(n,m) ∧ E_h(n,e) ∧ E_h(m,d)) → F(e) = d) |
+| S1 | Tier indexing | ¬NE(z) ∧ Ind_z(w) ∧ ∀a(Ind_z(a) → Sub(w,a)); ∀t(t ∈ g → ∃n,p(I(n) ∧ Ord(t,n,p))); ∀n(I(n) → ∃!p P_g(n,p)) |
+| S2 | Empty-object indexing | ∀t(t ∈ h → ∃n,e(J(n) ∧ Ord(t,n,e))); ∀n(J(n) → ∃!e E_h(n,e)) |
+| S3 | Genuine emptiness | ∀n,e((J(n) ∧ E_h(n,e)) → ¬NE(e)) |
+| S4 | Distinct empties | ∀n,m,e((J(n) ∧ J(m) ∧ E_h(n,e) ∧ E_h(m,e)) → n = m) |
+| S5 | Successor powers | Under T: ∀y(y ∈ q ↔ ((NE(y) ∧ Sub(y,p)) ∨ y = e)) |
+| S6 | Disjointness | ∀n,m,p,q,x((I(n) ∧ I(m) ∧ P_g(n,p) ∧ P_g(m,q) ∧ x ∈ p ∧ x ∈ q) → n = m) |
+| S7 | Forward shift | Under T: ∀x(x ∈ p → F(x) ∈ q) |
+| S8 | Surjectivity | Under T: ∀y(y ∈ q → ∃x(x ∈ p ∧ F(x) = y)) |
+| S9 | Adjacent membership preservation | Under T: ∀x,y((x ∈ p ∧ y ∈ q) → (x ∈ y ↔ F(x) ∈ F(y))) |
+| S10 | Outside identity | ∀x(¬∃n,p(I(n) ∧ P_g(n,p) ∧ x ∈ p) → F(x) = x) |
 
-Here T(n,m,p,q,e) abbreviates
-I(n) ∧ I(m) ∧ Succ(n,m) ∧ P_g(n,p) ∧ P_g(m,q) ∧ E_h(m,e).
-The formula B(p,q,e) is the conjunction of six formulas:
+The four guarded consequents are conjoined under one guard in the Lean
+sentence. The apparent evaluations P(n), e(n), and n+1 are unique
+relational values, not primitive terms.
 
-- **Exact successor power:** ∀y(y ∈ q ↔ ((NE(y) ∧ Sub(y,p)) ∨ y = e)).
-- **Range:** ∀x(x ∈ p → F(x) ∈ q).
-- **Injectivity:** ∀x,y((x ∈ p ∧ y ∈ p ∧ F(x) = F(y)) → x = y).
-- **Surjectivity:** ∀y(y ∈ q → ∃x(x ∈ p ∧ F(x) = y)).
-- **Direct-image coherence:** ∀y(y ∈ q → ∀u(u ∈ F(y) ↔ ∃x(x ∈ y ∧ F(x) = u))).
-- **Tier shift:** F(p) = q.
+### Derived laws (not independent axioms)
 
-Coherence is imposed on successor-tier objects, not on the entire
-universe; the graph of F need not be a set.
+- Successor closure, injectivity, zero exclusion, and predecessor
+  existence follow from least inductivity, nonempty extensionality,
+  pure Separation, Pairing and Foundation.
+- Tier injectivity follows by using singleton predicates at the next tier.
+- Direct-image coherence on every successor tier follows from forward
+  shift, surjectivity, the power law and adjacent membership preservation.
+- F(P(n)) = P(n+1) follows from direct-image coherence, surjectivity
+  and nonempty extensionality.
+- F(e(n)) = e(n+1) for positive n follows from coherence and uniqueness
+  of the empty object in the successor tier.
+
+The reverse implication uses the earlier direct-image and injectivity
+laws to prove adjacent membership preservation. No additional assumption
+is used. Coherence is not postulated on base-tier objects or on the
+entire carrier; the graph of F need not be a set.
 
 ## Derived evaluations and construction
 
@@ -143,25 +175,52 @@ the NF empty set and full extensionality.
 
 ## Kernel-verified endpoints
 
-All the following are in StrictHomogeneity.RealEmpty.InternalReduced:
+The primary declarations are in StrictHomogeneity.RealEmpty.InternalSimple:
 
 | Declaration | Result |
 | --- | --- |
-| only_unary_function | No constants or additional-arity functions |
-| eval_hierarchy | Literal sentence has the stated semantic clauses |
-| boffa_to_reduced | Boffa–ZF satisfiability implies reduced theory satisfiability |
-| reduced_interprets_NF | Interpret NF in every reduced model using actual ∈ and F |
-| reduced_to_internal_exact | Model expansion |
-| internal_exact_to_reduced | Model reduction |
-| satisfiable_iff | Equivalence of satisfiability of the two formulations |
-| reduced_to_NF | Reduced theory implies NF satisfiability |
-| end_to_end | Both reduced hierarchy and full NF satisfiability from Boffa–ZF |
+| eval_hierarchy | Literal sentence evaluates to the specified clauses |
+| complete_core | Derive every earlier axiom from the simpler clauses |
+| simplify_core | Derive simpler clauses from the earlier axioms |
+| models_iff | Same models in the identical first-order language |
+| satisfiable_iff | Equivalent satisfiability |
+| boffa_to_simple | Boffa–ZF implies simplified theory satisfiability |
+| interprets_NF | Direct interpretation of full NF in each simplified model |
+| simple_to_NF | Simplified theory implies NF satisfiability |
+| end_to_end | Both simplified hierarchy and NF from Boffa–ZF |
+
+The earlier InternalReducedFO endpoints and rank-semantics endpoints
+remain unchanged and independently audited. The common signature is
+checked by InternalReduced.only_unary_function.
+
+## Ordinary rank semantics
+
+The existing source formula `Marked.Rank.rankCmp` is unchanged.
+[`RankSemantics.lean`](StrictHomogeneity/RankSemantics.lean) verifies
+its ordinary rank interpretation in arbitrary models of the **exact pure
+ZF** axioms, without assuming external well-foundedness or adding rank
+existence as a hypothesis.
+
+| Declaration in `StrictHomogeneity.Marked.Rank` | Meaning |
+| --- | --- |
+| `rankCmp_eval` | Literal syntax evaluates to separation by an internal cumulative level |
+| `level_exists_unique_of_ZF` | Cumulative level exists uniquely at every internal ordinal |
+| `rank_exists_unique_of_ZF` | Each object has a unique ordinary cumulative rank |
+| `rankCmp_ordinary_of_ZF` | Literal comparator iff the rank of x belongs to the rank of y |
+
+Here ordinary rank is defined independently of the comparator: the least
+ordinal r such that x is a subset of the cumulative level V_r.
+See [RANK-VERIFICATION.md](verification/RANK-VERIFICATION.md).
+The NF interpretation from an arbitrary target model is parameterized by
+a chosen initial-tier object, not claimed to be parameter-free.
 
 ## Reproducibility
 
 Lean 4.24.0, mathlib v4.24.0. The verification directory contains the
-baseline full check and checks of the reduced-language module, aggregate
-import and expanded endpoint audit. To run the full development:
+baseline full check, checks of the reduced-language, rank-semantics,
+and simplified-axiom modules, aggregate import, and a 148-declaration
+endpoint audit. The simplified module was previously checked; the new obstruction module, aggregate import and final audit were freshly
+kernel-checked; the unchanged baseline is retained. To run all 87 modules:
 
 ```bash
 lake exe cache get Mathlib.ModelTheory.Satisfiability Mathlib.ModelTheory.DirectLimit Mathlib.Tactic

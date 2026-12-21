@@ -1,0 +1,647 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype,array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An Internally Indexed Coherent Ascending Power Hierarchy and Stratification as Predication},pdfauthor={Zuhair Al-Johar},pdfsubject={Relative consistency in set theory},pdfkeywords={New Foundations, stratification, coherent power hierarchy}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\NF}{\mathsf{NF}}
+\newcommand{\BZF}{\mathsf{BZF}}
+\newcommand{\CH}{\mathsf{H}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\Sc}{\operatorname{Sc}}
+\newcommand{\NE}{\operatorname{NE}}
+\newcommand{\Suc}{\operatorname{Succ}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\fo}{\mathrm{FO}}
+\title[An internally indexed coherent power hierarchy]{An Internally Indexed Coherent Ascending Power Hierarchy and Stratification as Predication}
+\author{Zuhair Al-Johar}
+\thanks{Affiliation: University of Baghdad, Baghdad, Iraq.}
+\date{December 21, 2026}
+\subjclass[2020]{03E70, 03C30, 03C20}
+\keywords{New Foundations, stratification, typical ambiguity, Scott cardinals, internal indexing, external automorphism}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+We give a relative consistency construction for an ascending hierarchy of disjoint set-sized tiers, indexed by all the natural numbers of the ambient model. Each successor tier consists of every nonempty subset of its predecessor together with a distinguished genuinely empty object. A single external function shifts the tiers bijectively and acts coherently by direct image. Starting from Zermelo--Fraenkel set theory with a membership automorphism shifting a Scott cardinal to its power cardinal, we construct this hierarchy by recoding, uniform typed ambiguity, a saturated ultrapower and a covering elementary chain. Every model of the resulting first-order theory interprets, with a parameter, full New Foundations, including its empty set. The construction, simplified axiomatization and its model-by-model equivalence to the earlier presentation, and the interpretation have been formalized and kernel-checked in Lean. The hierarchy provides a concrete semantics for stratified predication. We also prove, and kernel-check, a limitation: requiring both transitive membership exclusion within each tier and exhaustion of all empty objects by the positive tiers yields an inconsistent theory.
+\end{abstract}
+\maketitle
+
+\section{Introduction and source theory}
+Quine's New Foundations (\(\NF\)) replaces unrestricted comprehension by stratified comprehension \cite{quine}. Its relation to simple type theory is classically expressed by typical ambiguity \cite{specker}; external automorphisms also play a role in the consistency constructions of Boffa \cite{boffa}. Here we isolate a single coherent shift acting on an \emph{internally} indexed hierarchy. In particular the construction must cover nonstandard natural numbers of the model, not merely the externally named finite stages.
+
+Write \(\BZF\) for the following precise first-order theory, a Scott-cardinal formulation of the Boffa hypothesis. Its language is \(\fo(=,E,j)\), where \(E\) denotes membership and \(j\) is a total unary function. Its axioms are all axioms of ZF in the pure language \(\fo(=,E)\), and
+\[
+\begin{gathered}
+\forall y\,\exists!x\ (j(x)=y),\qquad
+\forall x\,\forall y\ (x E y\leftrightarrow j(x) E j(y)),\\
+\exists\kappa\,\exists a\ (a E\kappa\ \land\ \kappa=\Sc(a)
+\ \land\ j(\kappa)=\Sc(\Pow(a))).
+\end{gathered}
+\]
+Here \(\Sc(a)\) is the set of all sets equinumerous with \(a\) of least possible rank. Equinumerosity is witnessed by an internal set-coded bijection; rank is the ordinary cumulative-hierarchy rank. Both are definable in the pure membership language of ZF, so the last displayed sentence is a first-order abbreviation. No Separation or Replacement instance involving \(j\) is assumed.
+
+For precision, the actual rank comparison formula of the formalization
+is the following pure membership formula, denoted by \(L(x,y)\):
+\[
+ L(x,y)\equiv\exists\alpha\exists V\,
+ (\operatorname{Level}(\alpha,V)\land x E V\land\neg y E V).
+\]
+Here an ordinal is a transitive set of transitive sets linearly ordered
+by membership (Foundation gives well-ordering on its internal subsets).
+The predicate \(\operatorname{Level}(\alpha,V)\) asserts that there are
+an ordinal \(I\) containing \(\alpha\) and a set \(f\) of Kuratowski
+ordered pairs forming the graph of a total single-valued function with
+domain exactly \(I\), with \(f(\alpha)=V\), and
+\[
+  \forall i\in I\,\forall t\;
+  (t E f(i)\leftrightarrow\exists k E i\;(t\subseteq_E f(k))).
+\]
+Here \(t\subseteq_E u\) means \(\forall z(z E t\to z E u)\).
+Function evaluation and ordered pairs in this formula are relational
+abbreviations in the pure membership language: an edge is the
+membership in \(f\) of the pair \(\{\{i\},\{i,u\}\}\).
+Thus \(f(i)=\bigcup_{k E i}\Pow(f(k))\), the usual cumulative
+recurrence, valid at zero, successors and limits.
+
+\begin{lemma}[Rank comparison]\label{rankcmp}
+In every model of pure ZF the level is unique at every ordinal, each
+object \(x\) has a unique ordinary rank \(r(x)\), and
+\[
+ L(x,y)\quad\Longleftrightarrow\quad r(x) E r(y).
+\]
+\end{lemma}
+\begin{proof}
+All the following arguments are internal to the model. For ordinal
+comparability, if \(a\setminus b\) is nonempty its membership-minimal
+element has exactly the extension \(a\cap b\): transitivity and
+linearity give both inclusions. If both differences are nonempty their
+minimal elements would coincide, a contradiction. If only one
+difference is nonempty, its least element is the smaller ordinal.
+This proves trichotomy using Separation and Foundation.
+
+Two cumulative histories agree on their overlapping domains: otherwise
+Separation gives a set of disagreement indices, and Foundation chooses
+a minimal one. Their earlier values there agree, so the displayed
+recurrence and Extensionality identify the two values, a contradiction.
+For existence, if a level is missing at an ordinal \(\alpha\), choose
+a minimal missing index \(i\) in \(\alpha+1\). At every \(k E i\)
+a unique level exists; Replacement collects their ordered pairs into
+a history on \(i\), and also collects the powersets of their values.
+The union of these powersets is the required next value. Appending its
+pair extends the history to \(i+1\), a contradiction. This proves
+existence without assuming external well-foundedness.
+
+Define \(r(x)\) to be the least ordinal \(r\) such that
+\(x\subseteq_E V_r\), whenever such an ordinal exists. From any
+bound, Separation on its successor and Foundation select the least
+bound; ordinal comparability gives uniqueness. The history recurrence
+and agreement show
+\[
+ x E V_\alpha\quad\Longleftrightarrow\quad r(x) E \alpha
+\]
+whenever \(r(x)\) exists: a member of \(V_\alpha\) is a subset of
+some \(V_k\), \(k E\alpha\), and conversely if \(r(x) E\alpha\)
+the recurrence includes every subset of \(V_{r(x)}\).
+If the elements of \(x\) all have ranks, Replacement collects these
+ordinals in a set. The successor of their union is an ordinal strictly
+above each, so the membership law gives a bound for \(x\).
+Every object lies in a transitive set, obtained as the union of the
+internally natural-number-indexed iterated unions of its singleton
+(ordinary natural recursion and Replacement). If the object lacked a
+rank, Separation and Foundation on that transitive set would select
+a rankless element all of whose members have ranks, contradicting
+the preceding bound argument.
+Finally, if a level contains \(x\) but not \(y\), the membership law
+and ordinal trichotomy give \(r(x) E r(y)\). Conversely, take the level
+at \(r(y)\), using irreflexivity of ordinal membership.
+\end{proof}
+The module \texttt{RankSemantics} verifies these arguments for arbitrary
+models of the exact pure ZF sentences, including totality and uniqueness
+of the levels and ranks. In particular, the Scott-cardinal formula
+uses the ordinary rank comparison, not an additional rank hypothesis.
+
+
+\begin{theorem}\label{main}
+There is an explicitly axiomatized first-order theory \(\CH\) of internally indexed coherent ascending powers such that
+\[
+\Con(\BZF)\ \Longrightarrow\ \Con(\CH)\ \Longrightarrow\ \Con(\NF).
+\]
+More precisely, satisfiability of \(\BZF\) implies satisfiability of \(\CH\), and every model of \(\CH\) admits an interpretation of full \(\NF\) with a parameter.
+\end{theorem}
+The proof uses ordinary classical first-order model theory in the metatheory. In particular, the displayed consistency implications follow by completeness; no claim is made here about the strength of a specific weak arithmetical formalization of those implications.
+
+\section{The exact target theory in the reduced language}
+The language of \(\CH\) is precisely \(\fo(\in,=,F)\): equality, binary membership, and one total unary function \(F\), the external shift. There are no constants and no other function symbols. The four objects \(z,w,g,h\) below will be existentially quantified in a single hierarchy axiom; they denote a chosen zero, its least inductive set, and the internal graphs of the tier and empty-object assignments.
+
+We use only the following formula abbreviations (letters appearing as parameters are variables):
+\[
+\begin{aligned}
+\NE(x)&\equiv \exists t\,(t\in x),\\
+x\subseteq y&\equiv\forall t\,(t\in x\to t\in y),\\
+\Suc(x,y)&\equiv\forall t\,(t\in y\leftrightarrow(t\in x\lor t=x)),\\
+\Ind_z(a)&\equiv z\in a\land\forall x(x\in a\to\exists y(y\in a\land\Suc(x,y))),\\
+\operatorname{Pair}(t,x,y)&\equiv\forall u\,(u\in t\leftrightarrow(u=x\lor u=y)),\\
+\operatorname{Ord}(t,x,y)&\equiv\exists a\exists b\,(\operatorname{Pair}(a,x,x)\land\operatorname{Pair}(b,x,y)
+\land\operatorname{Pair}(t,a,b)),\\
+\operatorname{Edge}(k,x,y)&\equiv\exists t(\operatorname{Ord}(t,x,y)\land t\in k),\\
+I(n)&\equiv n\in w,\qquad J(n)\equiv I(n)\land n\ne z,\\
+P_g(n,p)&\equiv\operatorname{Edge}(g,n,p),\quad
+E_h(n,e)\equiv\operatorname{Edge}(h,n,e).
+\end{aligned}
+\]
+Unique existence \(\exists!y\,\phi(y)\) abbreviates
+\(\exists y(\phi(y)\land\forall v(\phi(v)\to v=y))\), with fresh \(v\).
+A string of variables following a quantifier denotes nested quantification.
+Every displayed abbreviation expands into a finite formula in the given language.
+
+\subsection*{Ambient axioms}
+\begin{enumerate}
+\item \textbf{Nonempty Extensionality.} Objects sharing the same nonempty extension are equal:
+\[
+\forall x\,\forall y\ ((\NE(x)\land\forall z(z\in x\leftrightarrow z\in y))\to x=y).
+\]
+\item \textbf{Empty Object.} \(\exists x\,\neg\NE(x)\).
+\item \textbf{Pairing.} \(\forall x\,\forall y\,\exists a\,\forall z\,(z\in a\leftrightarrow(z=x\lor z=y))\).
+\item \textbf{Union.} \(\forall a\,\exists c\,\forall z\,(z\in c\leftrightarrow\exists x(x\in a\land z\in x))\).
+\item \textbf{Power Set.} \(\forall a\,\exists c\,\forall z\,(z\in c\leftrightarrow z\subseteq a)\).
+In particular this power set contains every empty object.
+\item \textbf{Infinity.}
+\[
+\exists a\bigl(\exists e(\neg\NE(e)\land e\in a)\land
+\forall x(x\in a\to\exists y(y\in a\land\Suc(x,y)))\bigr).
+\]
+\item \textbf{Foundation.} \(\forall a(\NE(a)\to\exists y(y\in a\land\forall z(z\in y\to z\notin a)))\).
+\item \textbf{Separation.} For each pure \(\fo(=,\in)\) formula \(\varphi(x,\bar p)\), its corresponding sentence is
+\[
+\forall\bar p\,\forall a\,\exists c\,\forall x\,(x\in c\leftrightarrow(x\in a\land\varphi(x,\bar p))).
+\]
+\item \textbf{Replacement.} For each pure \(\fo(=,\in)\) formula \(\psi(x,y,\bar p)\), its corresponding sentence is
+\[
+\begin{split}
+\forall\bar p\,\forall a\big[&\forall x(x\in a\to\exists!y\,\psi(x,y,\bar p))\to\\
+&\exists c\,\forall y(y\in c\leftrightarrow\exists x(x\in a\land\psi(x,y,\bar p)))\big].
+\end{split}
+\]
+\end{enumerate}
+Each parameter tuple \(\bar p\) is finite, with fresh variables used as required. Neither schema permits any additional symbols of the target signature. The abbreviations in the ambient axioms expand into pure membership formulas.
+
+\subsection*{Axiom 10: Internally indexed coherent hierarchy}
+The remaining axiom is one finite first-order sentence with shared witnesses:
+\[
+\exists z\exists w\exists g\exists h\;\bigwedge_{i=1}^{10} S_i(z,w,g,h).
+\]
+The following ten clauses are the simplified presentation; they are not
+independently existentially closed. In the guarded formulas below, write
+\[
+T(n,m,p,q,e)\equiv I(n)\land I(m)\land\Suc(n,m)
+ \land P_g(n,p)\land P_g(m,q)\land E_h(m,e).
+\]
+\begin{enumerate}
+\item[\(S_1\).] \textbf{Tier indexing.} Choose a zero and its least
+inductive set; the tier graph has exactly that domain:
+\[
+\begin{gathered}
+\neg\NE(z),\qquad \Ind_z(w),\qquad
+\forall a(\Ind_z(a)\to w\subseteq a),\\
+\forall t(t\in g\to\exists n,p(I(n)\land\operatorname{Ord}(t,n,p))),\\
+\forall n(I(n)\to\exists!p\,P_g(n,p)).
+\end{gathered}
+\]
+\item[\(S_2\).] \textbf{Empty-object indexing.} The empty graph has
+exactly the nonzero natural numbers as its domain:
+\[
+\begin{gathered}
+\forall t(t\in h\to\exists n,e(J(n)\land\operatorname{Ord}(t,n,e))),\\
+\forall n(J(n)\to\exists!e\,E_h(n,e)).
+\end{gathered}
+\]
+\item[\(S_3\).] \textbf{Genuine emptiness.}
+\(\forall n,e((J(n)\land E_h(n,e))\to\neg\NE(e))\).
+\item[\(S_4\).] \textbf{Distinct empty objects.}
+\[
+\forall n,m,e\;((J(n)\land J(m)\land E_h(n,e)\land E_h(m,e))\to n=m).
+\]
+\item[\(S_5\).] \textbf{Successor powers.} Under guard \(T(n,m,p,q,e)\),
+\[
+\forall y\;(y\in q\leftrightarrow((\NE(y)\land y\subseteq p)\lor y=e)).
+\]
+\item[\(S_6\).] \textbf{Disjointness.}
+\[
+\forall n,m,p,q,x\;((I(n)\land I(m)\land P_g(n,p)\land P_g(m,q)
+\land x\in p\land x\in q)\to n=m).
+\]
+\item[\(S_7\).] \textbf{Forward shift.} Under guard \(T(n,m,p,q,e)\),
+\(\forall x(x\in p\to F(x)\in q)\).
+\item[\(S_8\).] \textbf{Surjectivity.} Under guard \(T(n,m,p,q,e)\),
+\[
+\forall y(y\in q\to\exists x(x\in p\land F(x)=y)).
+\]
+\item[\(S_9\).] \textbf{Adjacent membership preservation.}
+Under guard \(T(n,m,p,q,e)\),
+\[
+\forall x,y\;((x\in p\land y\in q)\to(x\in y\leftrightarrow F(x)\in F(y))).
+\]
+\item[\(S_{10}\).] \textbf{Outside identity.}
+\[
+\forall x\,(\neg\exists n,p(I(n)\land P_g(n,p)\land x\in p)\to F(x)=x).
+\]
+\end{enumerate}
+Each guarded clause means its universally quantified implication from
+the displayed guard, with all five guard variables quantified.
+Equivalently, the four guarded consequents are conjoined under a single
+guard, as in the Lean syntax. Every clause is a finite formula.
+The tier function \(P(n)\) and the empty-object function \(e(n)\) are
+the unique graph evaluations when \(I(n)\) and \(J(n)\) hold,
+respectively; they are not new symbols.
+
+\subsection*{Equivalence with the earlier axiomatization}
+For comparison, let \(\mathsf H_{\rm old}\) be the earlier reduced-language
+theory. Its ambient axioms and common graph, index, emptiness,
+disjointness, power, forward, surjectivity and outside-identity clauses
+are exactly those above. It additionally requires successor closure,
+successor injectivity on \(w\), exclusion of zero from the successor
+range, and a predecessor in \(w\) for every nonzero member of \(w\).
+Instead of \(S_9\), it requires the following four laws (with graph
+evaluations and successors understood as relational abbreviations):
+\[
+\begin{aligned}
+&\forall n\in w\;\forall x,y\in P(n)\;(F(x)=F(y)\to x=y),\\
+&\forall n\in w\;\forall y\in P(n+1)\;\forall u\,
+ (u\in F(y)\leftrightarrow\exists x(x\in y\land F(x)=u)),\\
+&\forall n\in w\;(F(P(n))=P(n+1)),\\
+&\forall n\in w\setminus\{z\}\;(F(e(n))=e(n+1)).
+\end{aligned}
+\]
+The first three laws are the extra conjuncts under the same guard
+\(T\); in the last, explicitly quantify two adjacent positive indices
+and their two empty graph values, requiring the shift equation.
+The successor conditions are likewise written using \(I,J,\Suc\);
+for injectivity the common successor is in \(w\).
+This specifies the earlier seventeen-clause sentence without repetition.
+
+\begin{lemma}[Equivalence of the two first-order theories]\label{simpleequiv}
+The simplified theory \(\CH\) and \(\mathsf H_{\rm old}\) have exactly
+the same models in \(\fo(\in,=,F)\). In each direction the very same
+witnesses \(z,w,g,h\) satisfy the corresponding hierarchy axiom.
+\end{lemma}
+\begin{proof}
+First assume the simplified clauses. Successor closure is part of
+inductivity; any successor contains its predecessor and hence is not
+empty. Nonempty extensionality gives unique successors. If two distinct
+objects have the same successor, they belong to each other by the
+successor formula; Foundation applied to their pair prohibits this.
+The subset of \(w\) consisting of zero and all successors of members of
+\(w\) exists by pure Separation. It contains zero and is inductive,
+so leastness identifies it with \(w\). Thus every positive index has a
+predecessor. This justifies writing \(n+1\) for the unique successor.
+
+Every member of a successor tier has all its members in the preceding
+tier, by the power law and genuine emptiness. Fix \(x,y\in P(n)\) with
+\(F(x)=F(y)\). The singleton \(\{x\}\) exists by Pairing and lies in
+\(P(n+1)\). Applying adjacent preservation to \(x\) and \(y\) with
+this singleton gives \(y\in\{x\}\), so \(x=y\). Thus every tier
+restriction of \(F\) is injective as well as onto its successor.
+
+For \(y\in P(n+1)\), if \(u\in F(y)\), forward shift and the next
+power law imply \(u\in P(n+1)\). Surjectivity gives
+\(x\in P(n)\) with \(F(x)=u\), and adjacent preservation gives
+\(x\in y\). Conversely if \(x\in y\), then \(x\in P(n)\), so
+adjacent preservation gives \(F(x)\in F(y)\). This proves direct-image
+coherence for every successor-tier object.
+
+Every tier \(P(n)\) is nonempty because its successor has a designated
+empty and the shift onto that successor is surjective. Thus \(P(n)\)
+is a nonempty subset of itself and belongs to \(P(n+1)\). Coherence
+and the forward and surjective shift laws identify the extension of
+\(F(P(n))\) with that of \(P(n+1)\); these extensions are nonempty.
+Nonempty extensionality proves their equality. The image of the
+designated empty at a positive index is empty by coherence and belongs
+to the next tier by forward shift. That tier has exactly one empty
+object by its power law, so the empty-shift equation follows.
+
+Conversely, assume the earlier clauses. For \(x\in P(n)\) and
+\(y\in P(n+1)\), coherence gives \(x\in y\Rightarrow
+F(x)\in F(y)\). If \(F(x)\in F(y)\), coherence gives some
+\(t\in y\) with \(F(t)=F(x)\). The power law and genuine emptiness
+give \(t\in P(n)\); injectivity gives \(t=x\). This is precisely
+\(S_9\). All other simplified clauses are common. No change of
+membership, of \(F\), or of witnesses is involved in either direction.
+\end{proof}
+The equivalence is logical equivalence on the same structures, not
+merely equiconsistency. Coherence on \(P(0)\) is neither assumed nor
+needed: in a disjoint ascending hierarchy fixed outside its union,
+requiring coherence on base objects as well would force their
+extensions to be empty. Indeed any member of a base object would have
+to be mapped into the base, which is impossible both for objects outside
+the hierarchy (fixed) and for objects inside a tier (shifted forward).
+The first successor then contains both its empty and a nonempty
+singleton, incompatible with a bijection from an all-empty base
+whose members map to its unique empty.
+
+\begin{lemma}[Elimination of auxiliary symbols]\label{reduced}
+The auxiliary expanded language is
+\(\fo(\in,=,F,0,\omega,G_P,G_e,s,P,d,b)\).
+Its new symbols are four constants \(0,\omega,G_P,G_e\),
+three total unary functions \(s,P,d\), and one total binary function
+\(b\) for unordered pairing. Its axioms are the ambient axioms and
+the named versions of the clauses of \(\mathsf H_{\rm old}\): substitute the four constants
+for the witnesses, require \(\operatorname{Pair}(b(x,y),x,y)\) for all
+\(x,y\), and require, for \(n\in\omega\), that \(s(n)\in\omega\)
+and \(\Suc(n,s(n))\), with the two graph laws
+\[
+\begin{aligned}
+t\in G_P&\leftrightarrow\exists n\in\omega\ (t=b(b(n,n),b(n,P(n)))),\\
+t\in G_e&\leftrightarrow\exists n\in\omega\ (t=b(b(s(n),s(n)),b(s(n),d(n)))).
+\end{aligned}
+\]
+The graph and successor clauses may equivalently be written with these
+evaluations substituted for their unique relational witnesses.
+The theory \(\CH\) is satisfiable if and only if this expanded hierarchy is satisfiable. Every model of \(\CH\) admits these evaluations without changing its membership or its function \(F\).
+\end{lemma}
+\begin{proof}
+With witnesses of Axiom 10 fixed, put \(0=z\), \(\omega=w\), \(G_P=g\), \(G_e=h\).
+Pairing and nonempty extensionality give a unique unordered pair for every two objects: both candidates have a member and identical extensions. The relational formula \(\operatorname{Ord}\) therefore defines the usual Kuratowski ordered pair, whose two coordinates are unique. Likewise every successor has a member, so any two successors of the same object are equal. Lemma~\ref{simpleequiv} supplies the unique successor \(s(n)\in w\), its injectivity, zero exclusion and the predecessor property. The unique evaluations \(P(n)\) and \(d(n)\) are determined by \(P_g(n,P(n))\) and \(E_h(s(n),d(n))\), respectively. The graphs are exact because their entries have the prescribed domains and their evaluations are total and unique. Conversely, from the named hierarchy with actual exact graphs, the same relational pair and successor uniqueness give all the clauses of \(\mathsf H_{\rm old}\), and hence those of \(\CH\): predecessor closure supplies the empty graph's domain, which is precisely the nonzero naturals. The remaining clauses are the power, disjointness and shift laws of the hierarchy. The values of the unary evaluations \(s,P,d\) outside \(\omega\) may be fixed by identity (the pairing function \(b\) remains specified everywhere) without affecting any of these conditions. Thus the equivalence is a model expansion and reduct argument, not an assumption of set-coded \(F\).
+\end{proof}
+For the rest of the proof, \(0,\omega,s,P,d,G_P,G_e\) refer only to the chosen witnesses and their derived evaluations as in Lemma~\ref{reduced}. The latter notation does not add symbols to the target language.
+
+\section{Uniform typed ambiguity in the source}
+Take a model \(M\) of \(\BZF\). All source set operations and natural numbers in this section are internal to \(M\). From the Scott shift, take its witnesses \(a,\kappa\) with \(a E \kappa=\Sc(a)\). Since \(j(a) E j(\kappa)=\Sc(\Pow(a))\), there is an internal bijection
+\[
+j(a)\simeq\Pow(a).
+\]
+Pure ZF recursion supplies the internal sequence \(B(n)=\Pow^n(a)\), with its actual graph, for \emph{all} \(n\in\omega^M\). An internal bijection lifts to a bijection of powersets by direct image: Replacement constructs the image of each subset, and the inverse bijection gives the inverse image. Internal induction therefore yields bijections
+\[
+\Pow^n(j(a))\simeq B(n+1)\qquad(n\in\omega^M).
+\]
+For any finite standard number of subsequent stages, iterating this lifting gives adjacent-membership-preserving bijections of the corresponding typed windows.
+
+\begin{lemma}[All-index ambiguity]\label{amb}
+Every two finite windows beginning at arbitrary internal natural indices have the same closed typed theory, with types numbered relative to the start of the window.
+\end{lemma}
+\begin{proof}
+Fix an externally finite many-sorted sentence \(\theta\) using equality within types and membership from a type to its successor. Let \(p(n)\) assert its truth in the window beginning at \(B(n)\). Relativizing its quantifiers to the finitely many indicated tiers gives a pure, definable predicate of \(n\) with the seed as a parameter. Automorphism invariance, followed by the power-lifted bijection at \(j(n)\) and its finite further lifts, gives
+\[
+p(n)\ \leftrightarrow\ p(j(n)+1).
+\]
+The map \(q(n)=j(n)+1\) is increasing and bijects the internal naturals onto the nonzero naturals. If \(p\) is not constant, the pure definable disagreement set \(\{n:p(n)\not\leftrightarrow p(0)\}\) has a least element \(k\ne0\). It is preserved by \(q\) in both directions, and \(q\) is an order isomorphism onto the nonzero naturals. Hence \(q(k)=k\). But \(j\) preserves parity, a pure parameter-free definable property, and adding one reverses parity. This is a contradiction. Thus \(p(n)=p(0)\) for every internal \(n\).
+\end{proof}
+The argument applies separately to every genuine finite sentence; no internal truth predicate for arbitrary formulas is invoked.
+
+\section{Recoding the ambient membership}
+Let \(w=\omega^M\), let \(0_M\) be the source empty set, and put \(L=\Pow(\Pow(w))\). For internal \(n,m\in w\), let
+\[
+c(n,m)=\{L,\langle n,m\rangle_M\},
+\]
+using ordinary source Kuratowski pairs. The pairs of naturals belong to \(L\); Foundation gives \(L\notin L\). The region \(D=L\cup\{L\}\) is transitive, all codes lie outside it, and the code map is injective. Indeed each code contains \(L\), which is not an element of \(L\), and cannot equal \(L\). Its second member determines both coordinates.
+
+Define the pure-definable injection \(g\) on the source universe by
+\[
+g(c(n,m))=c(n,m+1),\qquad g(x)=x\quad\text{on noncodes}.
+\]
+Define \(h\) to be its inverse on its range and \(0_M\) elsewhere. Then \(h(g(x))=x\), and \(g(h(y))=y\) if \(h(y)\ne0_M\). On the same carrier define a new membership relation
+\[
+x\ R\ y\quad\Longleftrightarrow\quad x\ E\ h(y).
+\]
+Every source set \(a\) has the representative \(g(a)\), with \(R\)-extension exactly the source extension of \(a\). The genuine \(R\)-empty objects are precisely \(0_M\) and all the distinct \(c(n,0_M)\).
+
+\begin{lemma}\label{ambient}
+The recoded structure satisfies ambient axioms 1--9. The object \(g(w)\) is its least inductive set relative to the chosen zero \(0_M\), with the source natural numbers and successors unchanged.
+\end{lemma}
+\begin{proof}
+Nonempty extensionality follows from source extensionality and uniqueness of the representative of a nonempty payload. Pairing is represented by \(g(\{x,y\})\), and union by the representative of the source union of the payloads of the members, formed by Replacement and Union. Pure formulas about \(R\) translate into pure formulas about \(E\) by substituting the defining formula for \(h\). Thus Separation and Replacement on the source payload of a domain, followed by \(g\), yield precisely the corresponding recoded axiom instances.
+
+The full recoded power set of \(a\) is represented by the source set consisting of all \(g(t)\) for \(t\in\Pow(h(a))\) together with every \(R\)-empty object. The latter form a source set by Replacement on \(w\). This gives exactly the recoded subsets, including all empties. The source naturals and their successors lie in the unchanged region \(D\). Thus \(g(w)\) is inductive. If a recoded set is inductive relative to \(0_M\), pure source induction applied to membership in its payload shows that it contains every member of \(w\). This proves leastness and Infinity.
+
+For Foundation let \(A=h(a)\) have a member. If \(A\cap D\) is nonempty, take a source-membership-minimal element \(y\) of that intersection. Its payload is unchanged and all its members lie in \(D\); hence no \(R\)-member of \(y\) lies in \(A\). Otherwise take a source-membership-minimal element \(y\) of \(A\). If unchanged it is also \(R\)-minimal. If changed, it is a code whose payload is either empty or an earlier code, all of whose members lie in \(D\), disjoint from \(A\). In either case Foundation holds.
+\end{proof}
+
+\begin{lemma}\label{tiers}
+The recoded structure admits actual internal tier and empty-object graphs satisfying \(S_1\)--\(S_6\). Its typed windows have the ambiguity of Lemma~\ref{amb}.
+\end{lemma}
+\begin{proof}
+Define \(T(0_M)\) as the source image of \(a\) under
+\(x\mapsto g(\{0_M,\{x\}\})\). The map is injective by source extensionality and injectivity of \(g\). For internal \(n\in w\), define
+\[
+T(n+1)=\{r_n(t):t\in\Pow(T(n))\},\qquad
+r_n(t)=
+\begin{cases}
+c(n,0_M),&t=0_M,\\
+g(t),&t\ne0_M.
+\end{cases}
+\]
+Pure source recursion and Replacement give a total set-coded sequence \(T\). Put \(P(n)=g(T(n))\) and \(d(n)=c(n,0_M)\).
+The map \(r_n\) is injective, since \(h(r_n(t))=t\). The \(R\)-members of \(P(n)\) are exactly the source members of \(T(n)\). The successor-power axiom follows at once: every nonempty subset has the unique representative of its nonempty payload, whereas the only empty representative in the tier is \(d(n)\).
+
+Every base object has \(0_M\) as an \(R\)-member, and \(0_M\) lies in no tier, by internal induction (it is neither a base object, a nonempty successor object, nor a designated code). Consequently the base is disjoint from all successor tiers. For two different positive indices, a common empty member would identify distinct codes; a common nonempty member would have a member in both preceding tiers. Induction on the larger index proves pairwise disjointness for all internal indices. Pair evaluation is \(b(x,y)=g(\{x,y\})\); its iterated use gives recoded ordered pairs, which are injective in their two coordinates by nonempty extensionality. Replacement in the source constructs the sets of these recoded pairs for the assignments \(n\mapsto P(n)\) and \(n+1\mapsto d(n)\). Taking their representatives gives exactly \(G_P,G_e\).
+
+Finally there is an internal bijection between the source members of \(B(n)\) and of \(T(n)\) at every internal \(n\): start with the base map, then use the power lift followed by \(r_n\). Existence for every internal index follows by pure definable induction, since these are set-coded bijections. Starting at any such index, lift its bijection finitely many more times. Because \(h(r_n(t))=t\), the resulting finite typed bijections preserve adjacent membership from \(E\) to \(R\). They transfer Lemma~\ref{amb} to the recoded tiers. No coherent family of recodings across the entire index set has been assumed.
+\end{proof}
+
+\section{One external shift on all internal indices}
+The preceding recoding alone does not construct \(F\). In particular, countably many standard-index shifts would not cover a nonstandard index domain. We first arrange sufficient saturation, then select a suitable elementary substructure in which all index requirements are met.
+
+Replace the original source by its ultrapower over the external natural numbers using a nonprincipal ultrafilter (in the classical metatheory). By \L o\'{s}'s theorem it remains a model of \(\BZF\) \cite{chang}. It realizes countable finitely satisfiable one-variable types with parameters: represent the parameters by sequences; at coordinate \(k\), choose a witness of the longest realizable prefix of the type of length at most \(k\), using an arbitrary object if necessary. For each fixed prefix, finite satisfiability and \L o\'{s}'s theorem give a large set of coordinates realizing it, and the cofinite condition \(k\) at least its length also holds on a large set. The chosen witness sequence therefore realizes every formula. All recoding and internal tier recursion above are now performed in this single saturated source.
+
+Partition its internal natural indices into external successor components: two indices are equivalent if a finite standard sequence of successor or predecessor steps connects them. Each component is externally countable because each index has at most one successor and one predecessor. For a component \(C\), form two sorted structures, with sort names \(i\in C\): the first has sorts \(P(i)\), the second sorts \(P(s(i))\). Here a sort means the external domain of members of the indicated internal tier. The only nonlogical relations are adjacent typed memberships. Every finite sentence uses finitely many sorts, all contained in a finite standard window of the component. Lemma~\ref{tiers} implies elementary equivalence of these two sorted structures, respecting sort names.
+
+\begin{lemma}[One-point extension]\label{move}
+A complete finite partial elementary matching between the two sorted structures of a component can be extended to match any prescribed element on either side, in its specified sort.
+\end{lemma}
+\begin{proof}
+A matching is a finite list of pairs of elements in corresponding sorts such that every formula with free variables assigned to the list has the same truth on both sides. For a proposed new left element, consider its full one-variable typed truth type over the left list, including negations of false formulas, transferred to the right list. Include the corresponding sort guard. Every finite conjunction of requirements is satisfiable on the right because its existential closure is true on the left and the original tuple is elementary. There are countably many formulas (the component is countable). Each typed formula translates into a pure source formula using the defining formula of \(R\) and tier parameters as quantifier guards. Countable saturation gives a right witness in the desired sort, preserving the full truth type. Interchanging left and right proves the reverse extension. In particular, equality and adjacent membership are preserved.
+\end{proof}
+
+\begin{lemma}[Covering chain]\label{cover}
+There is a countable elementary substructure of the expanded recoded structure on which compatible bijections between every tier and its successor are defined and preserve all adjacent memberships.
+\end{lemma}
+\begin{proof}
+Use the recoded language naming zero, \(\omega=g(w)\), both graph sets and including the total evaluations \(s,P,d,b\), but not \(F\). Work in the fixed recoded carrier above. Start with a countable elementary substructure \(H_0\) by downward L\"owenheim--Skolem \cite{chang}, and an empty matching on each component; these matchings are elementary by component ambiguity.
+
+At stage \(t\) maintain a countable elementary substructure \(H_t\) and a complete finite matching on each component, all recorded elements lying in \(H_t\). A request from this state is an index \(i\in H_t\cap w\), a member of \(H_t\) in either \(P(i)\) or \(P(s(i))\), and the corresponding forward or backward direction. Enumerate its countably many requests, allowing repetitions or vacuous entries. At step \(n\) process request \(r\) of stage \(t\), where \((t,r)\) is obtained by unpairing \(n\) under a fixed bijection of \(\mathbb N^2\) with \(\mathbb N\) satisfying \(t\le n\) (for example the diagonal enumeration). Lemma~\ref{move} extends the current matching on the relevant component to include the requested element. Enlarge the current hull to a countable elementary hull containing it and the newly recorded elements. Every other component matching is retained, as are all earlier pairs. Each state has only finite matchings, since at most one pair is appended at each step.
+
+Let \(H=\bigcup_{t<\omega_{\rm ext}}H_t\), where \(\omega_{\rm ext}\) is the external sequence of construction stages. The elementary chain test gives \(H\preccurlyeq M_R\), the expanded recoded structure: a formula with finitely many parameters in the union has its parameters together in one stage, where every existential witness required by elementarity already exists. Restrict the union of recorded matches to the sorts in \(H\). Each member and index in \(H\) occurs at a common finite stage, and the diagonal scheduler eventually processes both kinds of requests from every stage. Thus the recorded graph at every index \(i\in H\cap w\) is total from the restricted \(P(i)\) and onto the restricted \(P(s(i))\). Equality preservation gives functionality and injectivity. Two recorded pairs at adjacent sorts occur together at a later state of their common component, so adjacent membership is preserved in both directions.
+\end{proof}
+
+By elementary restriction the ambient axioms and all indexing and power-hierarchy laws not involving F remain valid in \(H\); in particular the full reverse implication of the successor-power law is preserved, not just forward containment. For clarity, the restricted index domain is precisely the \(R\)-extension of the named \(\omega\) in \(H\). The evaluations restrict as functions because the hull is a substructure. If an element of a graph set lies in \(H\), its two coordinates and the corresponding index exist in \(H\) by elementarity of the graph formula; uniqueness follows from ordered-pair injectivity. The predecessor of every nonzero index is also in \(H\) by the predecessor sentence. Hence the internal graph sets really code the stated assignments in the final model. This argument effects transport by elementary restriction within one fixed structure, not by carrying partial maps across unrelated recodings.
+
+Write \(f_i\) for the bijection supplied by Lemma~\ref{cover} on the restricted tier indexed by \(i\). Disjointness ensures that their union defines a single function on the tier union. Extend it by the identity elsewhere, obtaining the total external function \(F\) on \(H\). If \(y\in P(s(i))\), every member of \(y\) belongs to \(P(i)\), including vacuously the case of an empty \(y\). Its image \(F(y)\) belongs to \(P(s(s(i)))\) and hence has all its members in \(P(s(i))\). Adjacent membership preservation and surjectivity of \(f_i\) therefore give precisely
+\[
+u\in F(y)\ \leftrightarrow\ \exists x\,(x\in y\land F(x)=u).
+\]
+Every tier is nonempty, since its successor contains a designated empty and the shift is surjective. Hence \(P(i)\) itself belongs to \(P(s(i))\); direct-image coherence and surjectivity give \(F(P(i))=P(s(i))\) by nonempty extensionality. Coherence on the empty \(d(i)\) gives an empty image in \(P(s(s(i)))\), which has exactly one empty object, \(d(s(i))\). All shift laws hold. By Lemma~\ref{reduced}, forgetting the auxiliary evaluations gives a model of \(\CH\) in the reduced language.
+
+\section{Interpretation of New Foundations}
+The interpretation does not depend on the construction of the ambient model. In an arbitrary model of \(\CH\), choose witnesses of Axiom 10 and take the object \(a=P(0)\) as an interpretation parameter. The domain is defined by \(x\in a\); with this parameter define
+\[
+x\in_{\NF}y\quad\Longleftrightarrow\quad x\in F(y),
+\]
+with ambient equality. The domain is nonempty by the power law and surjectivity. If two objects have the same interpreted members, their images in \(P(s(0))\) have identical ambient extensions, since all members of either image lie in \(P(0)\). If the extension is nonempty, nonempty extensionality identifies the images; if empty, both images are \(d(0)\). Injectivity implies equality of the original objects. The preimage of \(d(0)\) is the interpreted empty set.
+
+A formula of the pure \(\NF\) language is \emph{stratified} if one can assign an integer type to each variable (renaming bound variables apart) such that equalities have equal types and memberships have the right-hand type one greater than the left-hand type. Since any formula is finite, translate the types by a constant to make them nonnegative. In the following paragraph only, let \(P_k=P(s^k(0))\) where \(k\) is an external finite natural number.
+
+Each \(F^k:P_0\to P_k\) is an external bijection. Under a stratification, lift a variable of type \(k\) to its image under \(F^k\). Replace interpreted membership by ordinary adjacent-tier membership and relativize each quantifier to its assigned tier. For an atomic membership with left type \(k\), the equivalence is
+\[
+x\in F(y)\quad\Longleftrightarrow\quad F^k(x)\in F^{k+1}(y).
+\]
+This follows by finite induction from coherence and injectivity of the appropriate tier restriction of \(F\); equality is preserved by injectivity, Boolean operations immediately, and quantifiers by bijectivity. Thus the translation preserves truth on all stratified formulas. The translated formula is pure membership/equality with tier objects and the raised parameter values as additional parameters---it contains no \(F\).
+
+For comprehension of \(\varphi(x,\bar p)\), with \(x\) of type \(k\), Separation on \(P_k\) supplies exactly the extension described by its translation. If nonempty, the separating object belongs to \(P_{k+1}\) by the power law; if empty, use the unique designated empty of that tier. Call the resulting object \(v\). Surjectivity gives \(y\in P_0\) with \(F^{k+1}(y)=v\). Truth transfer then gives
+\[
+\forall x\in P_0\ (x\in_{\NF}y\leftrightarrow\varphi(x,\bar p)).
+\]
+This proves each stratified comprehension instance, with arbitrary parameters, and completes Theorem~\ref{main}. In particular the result is \(\NF\), not a variant with the empty set or full extensionality omitted.
+
+\section{Stratification as predication}
+This hierarchy separates two structural roles. Ordinary membership between a tier and its successor expresses predication: each successor object predicates a subset of the preceding tier, with a unique empty predicate. A coherent shift identifies the same underlying domain at every finite type. An admissible stratification is exactly a typing of the atomic predications so that all occurrences of a variable have a common tier and all memberships cross one adjacent boundary. Coherence makes such predications invariant under raising all their types, while Separation realizes their extensions at the next tier. This is a structural realization of the classical link between stratification and typical ambiguity, rather than a claim that unstratified formulas can never have extensions. Internal indexing strengthens the structural realization: the shift covers every index of the model, even though comprehension in \(\NF\) uses only finite external type assignments.
+
+\newpage
+
+\section{A limitation: transitive exclusion and empty exhaustion}
+\label{tc-obstruction}
+The disjointness clause of $\CH$ must be distinguished from the stronger
+prohibition of arbitrary transitive membership inside a tier. Consider the
+proposed revision $\CH_{\mathrm{TC}}$ in the identical signature, formed
+by replacing S6 with the following two clauses (retaining every other
+axiom and the same existential witnesses).
+Write
+\[
+\begin{split}
+\operatorname{Trans}(t)&:\!\!\Longleftrightarrow
+   \forall a\forall b\,(a\in t\land b\in a\to b\in t),\\
+D(y,x)&:\!\!\Longleftrightarrow
+   \forall t\,((\operatorname{Trans}(t)\land x\subseteq t)\to y\in t).
+\end{split}
+\]
+Here $D(y,x)$ is the pure-language predicate for $y\in\operatorname{TC}(x)$:
+membership in every transitive set containing all elements of $x$. When
+the transitive closure exists, this definition is equivalent to its
+membership predicate. The proof below does not require adding a
+transitive-closure existence axiom. The two new clauses are
+\[
+\begin{split}
+\text{(TC)}\quad &\forall n\,\forall p\,\forall x\,\forall y\,
+ ((I(n)\land P_g(n,p)\land x\in p\land D(y,x))\to y\notin p),\\
+\text{(EX)}\quad &\forall x\,(\neg\NE(x)\to
+   \exists n\,(J(n)\land E_h(n,x))).
+\end{split}
+\]
+The converse of (EX) follows from S3. In particular, the designated
+empty of the positive tier $n$ is the value of the graph $h$ at $n$.
+These are finite formulas of the original first-order language, not
+schemata with an external transitive-closure operator.
+
+\begin{theorem}[Transitive-exclusion obstruction]\label{tc-obstruction-thm}
+The theory $\CH_{\mathrm{TC}}$ has no model. This does not require Boffa--ZF,
+pairwise disjointness, or the membership-preservation part of coherence.
+\end{theorem}
+\begin{proof}
+Fix a purported model and its four witnesses. By surjectivity onto the
+first successor tier, which contains the first designated empty by the
+power law, take $x\in P(0)$.
+
+We first find an empty object $d$ with $d=x$ or $D(d,x)$. If $x$ is
+empty, take $d=x$. Otherwise (TC) applied to $x$ itself implies
+$\neg D(x,x)$, so there exists a transitive set $t$ containing every
+element of $x$. Pure Separation on $t$ forms a set $a$ with precisely
+the members $v$ satisfying $D(v,x)$: such a $v$ belongs to $t$ by the
+definition of $D$. The set $a$ contains every member of $x$, and is
+transitive, since every transitive set containing all members of $x$
+contains both $v$ and each member of $v$ whenever $D(v,x)$. It is
+nonempty by the choice of $x$. Foundation applied to $a$ gives an element
+$d$ with no member in $a$; transitivity of $a$ makes $d$ genuinely
+empty. Also $D(d,x)$ by its construction.
+
+Fix this $d$. We next prove, for every internal index $n$, the assertion
+\[
+B(n):\quad \exists p\exists u\,
+  (P_g(n,p)\land u\in p\land(d=u\lor D(d,u))).
+\]
+This is a pure-language formula with $g,d$ as parameters. At $0$ it
+holds by the preceding paragraph. Suppose it holds at $n$ with witness
+$u\in P(n)$. Pairing gives the singleton $v=\{u\}$, a nonempty
+subset of $P(n)$, so $v\in P(s(n))$. If $d=u$, every transitive
+set containing the members of $v$ contains $d$. If $D(d,u)$, such
+a set contains $u$ and, by transitivity, every element of $u$, hence
+contains $d$ as well. Thus $D(d,v)$. Therefore $B(s(n))$ holds.
+Separation on the internal index set gives the subset defined by
+$B(n)$; it is inductive, so least inductivity gives $B(n)$ at
+every internal index. This avoids external induction over a possibly
+nonstandard natural-number domain.
+
+By (EX), $d=e(m)$ for some positive internal index $m$.
+Write $m=s(j)$ using the internal predecessor law (derived from least
+inductivity and pure Separation). The assertion $B(j)$ supplies
+$u\in P(j)$ with $d=u$ or $D(d,u)$. As in the induction step,
+$v=\{u\}\in P(m)$ and $D(d,v)$. But the power law also gives
+$d=e(m)\in P(m)$. This contradicts (TC).
+\end{proof}
+
+The same obstruction can be understood as follows. Iterated singleton
+formation propagates a fixed descendant upward to every tier.
+Foundation forces an empty descendant of a base object. Empty
+exhaustion then places it in a positive tier, where the propagated
+singleton violates transitive exclusion. The argument is independent
+of the Scott-cardinal shift. Thus the original relative-consistency
+theorem for $\CH$ is not a relative-consistency theorem for
+$\CH_{\mathrm{TC}}$; the latter must not be substituted for $\CH$.
+
+The revised sentence and its evaluation are formalized in
+\texttt{InternalTCObstruction.lean}. Key declarations are
+\texttt{empty\_descendant}, \texttt{propagate},
+\texttt{inconsistent\_core} and \texttt{unsatisfiable}. The last
+proves unsatisfiability of the literal revised theory, even with
+nonstandard internal indices.
+\newpage
+\section{Formal verification and reproducibility}
+The accompanying Lean 4.24.0 archive \cite{artifact} specifies ordinary first-order satisfiability, including the literal target signature and the full pure-language schemata. The main correspondence is:
+\begin{center}
+\small
+\begin{tabular}{@{}p{.35\linewidth}>{\raggedright\arraybackslash}p{.59\linewidth}@{}}
+\textbf{Mathematical step}&\textbf{Lean module(s)}\\ \hline
+Ordinary rank comparison&\texttt{MarkedRank}, \texttt{RankSemantics}\\
+All-index ambiguity&\texttt{AllInternalAmbiguity}\\
+Recoding and graph sets&\texttt{EmptyRecoding}, \texttt{InternalEmptyTiers}, \texttt{InternalRecodedWindows}\\
+Saturation and matching&\texttt{InternalSaturation}, \texttt{InternalSaturatedMove}, \texttt{InternalComponentTuples}\\
+Covering chain and restriction&\texttt{InternalMonsterChain}, \texttt{InternalMonsterCoverage}, \texttt{InternalMonsterLimit}, \texttt{InternalHierarchyHull}\\
+Global shift and named theory&\texttt{InternalGlobalFunction}, \texttt{InternalFinalIndex}, \texttt{InternalFinalEndpoint}, \texttt{InternalExactFO}\\
+Reduced language and equivalence&\texttt{InternalReducedFO}, \texttt{InternalSimpleFO}\\
+Interpretation from any target model&\texttt{InternalInterpretation}
+\end{tabular}
+\end{center}
+The primary simplified-language module is \texttt{InternalSimpleFO}. Its theorem \texttt{models\_iff} establishes Lemma~\ref{simpleequiv} in both directions on the same carrier, relation and shift. Its endpoints are \texttt{boffa\_to\_simple}, \texttt{interprets\_NF}, \texttt{simple\_to\_NF}, and \texttt{end\_to\_end}. The previous reduced-language endpoints are in
+\texttt{StrictHomogeneity.RealEmpty.InternalReduced}:\newline
+\texttt{boffa\_to\_reduced}, \texttt{reduced\_interprets\_NF}, \texttt{reduced\_to\_NF}, and \texttt{end\_to\_end}.
+The theorem \texttt{satisfiable\_iff} verifies equivalence in satisfiability with the expanded signature. The declaration \texttt{only\_unary\_function} excludes function symbols of other arities, including constants. The direct interpretation theorem uses the membership and shift of the arbitrary reduced model itself, with one chosen domain parameter. The rank endpoints in \texttt{StrictHomogeneity.Marked.Rank} are:\newline
+\texttt{level\_exists\_unique\_of\_ZF}, \texttt{rank\_exists\_unique\_of\_ZF}, and\newline
+\texttt{rankCmp\_ordinary\_of\_ZF}.
+
+Trust-zero verification of the previous 86 modules is retained from
+earlier checks. For this revision the obstruction module, aggregate
+import and final audit were rerun: 148 declarations passed. Axiom reports
+contain only \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound} (or subsets thereof) \cite{lean,mathlib}, with no
+\texttt{sorryAx} or custom axioms. The positive consistency endpoints
+remain for $\CH$; the new endpoint proves unsatisfiability of
+$\CH_{\mathrm{TC}}$.
+
+\section*{Declaration of AI assistance}
+ChatGPT (OpenAI) assisted substantially in developing and checking the mathematical arguments, preparing and debugging the Lean formalization, inspecting verification output, and drafting this manuscript. The author takes responsibility for the mathematical claims, the submitted text, and the accompanying formal artifact.
+
+\begin{thebibliography}{9}
+\bibitem{boffa} M. Boffa, ZFJ and the consistency problem for NF, \emph{Jahrbuch der Kurt G\"odel Gesellschaft} (1988), 102--106.
+\bibitem{chang} C. C. Chang and H. J. Keisler, \emph{Model Theory}, 3rd ed., Studies in Logic and the Foundations of Mathematics, vol. 73, North-Holland, 1990.
+\bibitem{lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, in \emph{Automated Deduction---CADE 28}, Lecture Notes in Computer Science, vol. 12699, Springer, 2021, 625--635.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs}, ACM, 2020, 367--381.
+\bibitem{quine} W. V. Quine, New foundations for mathematical logic, \emph{American Mathematical Monthly} \textbf{44} (1937), 70--80.
+\bibitem{specker} E. Specker, Typical ambiguity, in E. Nagel, P. Suppes and A. Tarski (eds.), \emph{Logic, Methodology and Philosophy of Science: Proceedings of the 1960 International Congress}, Stanford University Press, 1962, 116--124.
+\bibitem{artifact} Z. Al-Johar, \emph{Coherent Ascending Internal Hierarchy}, accompanying Lean 4 formalization and verification archive, December 21, 2026. File: \texttt{Coherent-Ascending-Internal-Hierarchy-With-TC-Obstruction.zip}.
+\end{thebibliography}
+\end{document}
