@@ -1,343 +1,189 @@
-# Internally Indexed Coherent Ascending Power Hierarchy
-
-**Version 2 — transitive membership exclusion and exactly one memberless object outside the hierarchy.**
-
-The current theory is the literal first-order theory
-[`InternalTCConsistency.Theory`](StrictHomogeneity/InternalTCConsistency.lean).
-It is relatively consistent with Boffa–ZF, and the constructed model admits an interpretation of full New Foundations (NF).
-
-## 1. Language
-
-The language is finitary first-order logic $\mathsf{FoL}(\in,=,F)$.
-
-- $\in$ is the binary membership relation of the ambient universe.
-- $=$ is logical equality.
-- $F$ is a total unary function symbol, representing the external coherent shift.
-
-There are **no other primitive symbols**. In particular, the tier assignment and the designated memberless-object assignment are internal set-coded graphs, not primitive function symbols. The shift $F$ is a function of the ambient first-order structure; its graph is not required to be an internal set.
-
-## 2. Definitions and notational conventions
-
-All the following expressions abbreviate first-order formulas; they are not new primitives.
-
-| Abbreviation | Definition |
-| --- | --- |
-| Nonemptiness: $\operatorname{NE}(x)$ | $\exists t\,(t\in x)$ |
-| Subset: $\operatorname{Sub}(x,y)$, also $x\subseteq y$ | $\forall t\,(t\in x\to t\in y)$ |
-| Successor: $\operatorname{Succ}(x,y)$ | $\forall t\,(t\in y\leftrightarrow(t\in x\lor t=x))$ |
-| Inductivity: $\operatorname{Ind}_z(a)$ | $z\in a\land\forall x(x\in a\to\exists y(y\in a\land\operatorname{Succ}(x,y)))$ |
-| Pair: $\operatorname{Pair}(t,x,y)$ | $\forall u\,(u\in t\leftrightarrow(u=x\lor u=y))$ |
-| Ordered pair: $\operatorname{Ord}(t,x,y)$ | $\exists a\exists b\,(\operatorname{Pair}(a,x,x)\land\operatorname{Pair}(b,x,y)\land\operatorname{Pair}(t,a,b))$ |
-| Graph evaluation: $\operatorname{Edge}(k,x,y)$ | $\exists t\,(\operatorname{Ord}(t,x,y)\land t\in k)$ |
-| Transitivity: $\operatorname{Trans}(t)$ | $\forall a\forall b\,((a\in t\land b\in a)\to b\in t)$ |
-| Strict descent: $\operatorname{Desc}(y,x)$ | $\forall t\,((\operatorname{Trans}(t)\land\operatorname{Sub}(x,t))\to y\in t)$ |
-
-The predicate `Desc` expresses membership in every transitive set containing all members of $x$. Where the transitive closure $\operatorname{TC}(x)$ exists, it is precisely the predicate $y\in\operatorname{TC}(x)$. This definition does not add a primitive transitive-closure operation or a separate transitive-closure existence axiom.
-
-For four variables $z,w,g,h$, define:
-
-$$
-\begin{aligned}
-I(n)&\;\equiv\; n\in w,\\
-J(n)&\;\equiv\; I(n)\land n\ne z,\\
-P_g(n,p)&\;\equiv\;\operatorname{Edge}(g,n,p),\\
-E_h(n,e)&\;\equiv\;\operatorname{Edge}(h,n,e).
-\end{aligned}
-$$
-
-Unique existence $\exists!y\,\phi(y)$ abbreviates
-$\exists y\,(\phi(y)\land\forall v(\phi(v)\to v=y))$, with $v$ fresh.
-Multiple quantified variables denote nested quantifiers. Bounded quantifiers are abbreviations for ordinary first-order quantifiers.
-
-## 3. Ambient axioms
-
-**Axiom 1 — Nonempty Extensionality.** Nonempty sets with the same elements are equal.
-
-$$
-\forall x\forall y\left[
-(\operatorname{NE}(x)\land\forall t(t\in x\leftrightarrow t\in y))
-\to x=y\right].
-$$
-
-**Axiom 2 — Empty Object.** There exists a memberless object.
-
-$$
-\exists x\,\neg\operatorname{NE}(x).
-$$
-
-**Axiom 3 — Pairing.** For any two objects there is a set containing exactly those objects.
-
-$$
-\forall x\forall y\exists a\forall t\,
-(t\in a\leftrightarrow(t=x\lor t=y)).
-$$
-
-**Axiom 4 — Union.** Every set has a union.
-
-$$
-\forall a\exists b\forall t\,
-(t\in b\leftrightarrow\exists x(x\in a\land t\in x)).
-$$
-
-**Axiom 5 — Power Set.** For every object there exists a set containing exactly its subsets. This includes all memberless objects.
-
-$$
-\forall a\exists b\forall x\,
-(x\in b\leftrightarrow\operatorname{Sub}(x,a)).
-$$
-
-**Axiom 6 — Infinity.** There exists a set containing a memberless object and closed under successor.
-
-$$
-\exists a\left[
-\exists e(\neg\operatorname{NE}(e)\land e\in a)
-\land\forall x(x\in a\to\exists y(y\in a\land\operatorname{Succ}(x,y)))
-\right].
-$$
-
-**Axiom 7 — Foundation.** Every nonempty set has a membership-minimal element.
-
-$$
-\forall a\left[\operatorname{NE}(a)\to
-\exists y(y\in a\land\forall t(t\in y\to t\notin a))\right].
-$$
-
-**Axiom 8 — Separation Schema.** Every pure-membership formula defines a subset of any given set. For each formula $\varphi(x,\bar p)$ of $\mathsf{FoL}(\in,=)$, with a finite tuple of parameters $\bar p$:
-
-$$
-\forall\bar p\;\forall a\exists b\forall x\,
-(x\in b\leftrightarrow(x\in a\land\varphi(x,\bar p))).
-$$
-
-**Axiom 9 — Replacement Schema.** The image of a set under a uniquely valued pure-membership formula is a set. For each formula $\psi(x,y,\bar p)$ of $\mathsf{FoL}(\in,=)$:
-
-$$
-\begin{aligned}
-\forall\bar p\;\forall a\bigl[&
-(\forall x(x\in a\to\exists!y\,\psi(x,y,\bar p)))\\
-&\to\exists b\forall y(y\in b\leftrightarrow
-\exists x(x\in a\land\psi(x,y,\bar p)))\bigr].
-\end{aligned}
-$$
-
-The set variable $b$ is fresh in each schema. Neither schema permits $F$. The Axiom of Choice is not assumed. Extensionality is restricted to nonempty objects.
-
-## 4. Axiom 10 — Internally Indexed Coherent Hierarchy
-
-There exist four shared witnesses $z,w,g,h$ satisfying the fourteen clauses below simultaneously. Formally this is **one finite first-order sentence**:
-
-$$
-\exists z\exists w\exists g\exists h\;
-\bigwedge_{i=1}^{14} C_i(z,w,g,h).
-$$
-
-Here $z$ is the distinguished genuine empty set, $w$ is its least inductive set, $g$ is the internal tier graph, and $h$ is the internal designated-empty graph. The following clauses are in the order of the literal Lean definition `InternalTCConsistency.body`.
-
-### 10.1 (C1) — Genuine Empty Object
-
-The chosen zero is memberless.
-
-$$
-\neg\operatorname{NE}(z).
-$$
-
-### 10.2 (C2) — Inductivity
-
-The chosen index set is inductive.
-
-$$
-\operatorname{Ind}_z(w).
-$$
-
-### 10.3 (C3) — Least Inductive Set
-
-The index set is contained in every inductive set based on the chosen zero.
-
-$$
-\forall a(\operatorname{Ind}_z(a)\to\operatorname{Sub}(w,a)).
-$$
-
-### 10.4 (C4) — Tier Graph Domain
-
-Every entry of the tier graph is an ordered pair whose first coordinate is an internal natural number.
-
-$$
-\forall t(t\in g\to\exists n\exists p(I(n)\land\operatorname{Ord}(t,n,p))).
-$$
-
-### 10.5 (C5) — Empty-Object Graph Domain
-
-Every entry of the empty-object graph is an ordered pair whose first coordinate is a positive internal natural number.
-
-$$
-\forall t(t\in h\to\exists n\exists e(J(n)\land\operatorname{Ord}(t,n,e))).
-$$
-
-### 10.6 (C6) — Tier Existence and Uniqueness
-
-There is exactly one tier at every internal natural-number index.
-
-$$
-\forall n(I(n)\to\exists!p\,P_g(n,p)).
-$$
-
-### 10.7 (C7) — Empty-Object Existence and Uniqueness
-
-There is exactly one designated empty object at every positive internal index.
-
-$$
-\forall n(J(n)\to\exists!e\,E_h(n,e)).
-$$
-
-### 10.8 (C8) — Emptiness of Designated Objects
-
-Each designated empty object is memberless.
-
-$$
-\forall n\forall e((J(n)\land E_h(n,e))\to\neg\operatorname{NE}(e)).
-$$
-
-### 10.9 (C9) — Distinct Empty Objects
-
-Different positive indices have different designated empty objects.
-
-$$
-\forall n\forall m\forall e\,
-((J(n)\land J(m)\land E_h(n,e)\land E_h(m,e))\to n=m).
-$$
-
-### 10.10 (C10) — Transitive Membership Exclusion
-
-No strict descendant of an element of a tier is an element of that same tier.
-
-$$
-\boxed{\forall n\forall p\forall x\forall y\,
-((I(n)\land P_g(n,p)\land x\in p\land\operatorname{Desc}(y,x))
-\to y\notin p).}
-$$
-
-In functional notation, this says that if $x\in P(n)$ and $y\in\operatorname{TC}(x)$, then $y\notin P(n)$, wherever the transitive closure exists. The actual axiom uses the formula $\operatorname{Desc}$ defined in Section 2.
-
-### 10.11 (C11) — Exhaustion of Memberless Objects
-
-Every memberless object is either the genuine empty set or one of the designated positive-tier urelements.
-
-$$
-\forall x\bigl(\neg\operatorname{NE}(x)\to
-(x=z\lor\exists n(J(n)\land E_h(n,x)))\bigr).
-$$
-
-### 10.12 (C12) — Genuine Empty Set Outside the Hierarchy
-
-The chosen zero is not a member of any tier.
-
-$$
-\forall n\forall p((I(n)\land P_g(n,p))\to z\notin p).
-$$
-
-Together with the successor-power law, C8–C9 and C11–C12 ensure that the designated memberless objects occur in their respective positive tiers and that exactly one memberless object, $z$, lies outside all tiers.
-
-### 10.13 (C13) — Outside Identity
-
-The coherent shift fixes every object that belongs to no tier.
-
-$$
-\forall x\left[
-\neg\exists n\exists p(I(n)\land P_g(n,p)\land x\in p)
-\to F(x)=x\right].
-$$
-
-### 10.14 (C14) — Successor Powers and Coherent Shift
-
-For successive internal indices and their evaluated tiers, the successor is the full nonempty power of the preceding tier, with its own designated memberless object. The shift maps onto the successor tier and preserves adjacent membership.
-
-Define the common guard:
-
-$$
-\begin{aligned}
-T(n,m,p,q,e)\;\equiv\;&I(n)\land I(m)\land\operatorname{Succ}(n,m)\\
-&\land P_g(n,p)\land P_g(m,q)\land E_h(m,e).
-\end{aligned}
-$$
-
-The exact clause is
-
-$$
-\forall n\forall m\forall p\forall q\forall e
-\left(T(n,m,p,q,e)\to(B_1\land B_2\land B_3\land B_4)\right),
-$$
-
-where the four guarded consequents are:
-
-**B1 — Exact successor power.** The next tier consists of all nonempty subsets of the preceding tier and its designated empty object.
-
-$$
-\forall y\,(y\in q\leftrightarrow
-((\operatorname{NE}(y)\land\operatorname{Sub}(y,p))\lor y=e)).
-$$
-
-**B2 — Forward shift.** Every element of the preceding tier is sent into the next tier.
-
-$$
-\forall x(x\in p\to F(x)\in q).
-$$
-
-**B3 — Surjectivity.** Every element of the next tier is the image of an element of the preceding tier.
-
-$$
-\forall y(y\in q\to\exists x(x\in p\land F(x)=y)).
-$$
-
-**B4 — Adjacent membership preservation.** The shift preserves and reflects membership between adjacent tiers.
-
-$$
-\forall x\forall y\,
-((x\in p\land y\in q)\to(x\in y\leftrightarrow F(x)\in F(y))).
-$$
-
-With the witnesses fixed, the unique tier and designated-empty graph values may be written as $P(n)$ and $e(n)$, respectively; $w$ may be written $\omega$, and $z$ may be written $0$. The successor notation $n+1$ denotes the unique successor. None of these notations changes the signature.
-
-## 5. Scope of the theory and verified results
-
-Pairwise tier disjointness is **not an independent axiom** of this revision. The constructed model retains it. Tierwise injectivity and direct-image coherence on positive tiers follow from the transition conditions and nonempty extensionality. No global membership automorphism is asserted.
-
-The source theory Boffa–ZF is pure-language ZF with a total bijective membership automorphism $j$ and the Scott-cardinal power shift: some Scott cardinal $\kappa$ has a representative $a\in\kappa$ for which $j(\kappa)$ is the Scott cardinal of the power set of $a$. A Scott cardinal is the set of equinumerous sets of least rank, using an internally represented bijection for equinumerosity. The ZF separation and replacement schemas do not include $j$.
-
-The current Lean endpoints are in the namespace `StrictHomogeneity.RealEmpty.InternalTCConsistency`:
-
-| Declaration | Meaning |
-| --- | --- |
-| `hierarchyAx` | The literal finite hierarchy sentence comprising C1–C14 |
-| `Theory` | The exact revised first-order theory |
-| `final_realize` | The constructed hull satisfies every axiom of the revised theory |
-| `boffa_to_revised` | Boffa–ZF satisfiability implies revised-theory satisfiability |
-| `boffa_to_revised_hierarchy` | The same model satisfies the revised theory and carries a verified full NF interpretation |
-
-Thus ordinary first-order completeness gives the relative consistency implication
-
-$$
-\operatorname{Con}(\mathsf{Boffa\text{-}ZF})
-\Longrightarrow \operatorname{Con}(\mathsf{H_{TC}}).
-$$
-
-The same construction gives an NF model on the members of the initial tier, with interpreted membership
-
-$$
-x\in_{\mathrm{NF}} y\quad\Longleftrightarrow\quad x\in F(y).
-$$
-
-This is a verified construction of a model of the revised theory with an NF interpretation, **not** a claim that every arbitrary model of the revised axioms has already been proved to interpret NF. The Lean endpoints concern first-order satisfiability; no separate arithmetic formalization of consistency is claimed.
-
-## 6. Reproducibility
-
-Lean 4.24.0, mathlib v4.24.0. Run the existing verification script from the repository root:
-
-```sh
-lake exe cache get Mathlib.ModelTheory.Satisfiability Mathlib.ModelTheory.DirectLimit Mathlib.Tactic
-bash scripts/verify.sh
-```
-
-The archive retains the prior verification receipts; the affected dependency chain, revised theory module, aggregate import and final axiom audit were checked at trust level zero. The reported revised endpoints use no custom axioms or admitted proofs. See the [verification record](verification/TC-CONSISTENCY-VERIFICATION.md) and [final axiom audit](verification/FinalAudit.log).
-
-The mathematical construction is described in [TC-CONSISTENCY.md](TC-CONSISTENCY.md). Earlier presentations and the files under [paper/](paper/) are historical; they do not present the current positive consistency proof. The authoritative current axioms are the ones displayed above and in [InternalTCConsistency.lean](StrictHomogeneity/InternalTCConsistency.lean).
-
+# Internally indexed coherent ascending hierarchy with urelements
+
+## Language and conventions
+
+The first-order language has equality, one binary relation `∈`, one unary
+predicate `Set`, and one total unary function `F`. All quantifiers range over
+objects. Only `∈, =, Set` occur in the ambient Separation and Replacement
+schemata. In particular, F is not an internal set-coded function.
+
+Write NE(x) for ∃u (u ∈ x), and x ⊆ y for ∀u (u ∈ x → u ∈ y). The latter
+is the raw membership-subset relation, with no sethood condition; the
+ambient power convention is the one used in the preceding TC theory.
+Write Succ(i,j) for ∀u (u ∈ j ↔ (u ∈ i ∨ u=i)).
+The symbol ∅ denotes the unique memberless set, not an arbitrary
+memberless object. A set a is inductive if ∅ ∈ a and every element i of a
+has a successor j in a. Define ω to be the least inductive set and
+ω⁺ = {n ∈ ω : n ≠ ∅}. These are definitions, not new primitive symbols.
+
+A set-coded graph g with domain D is a set all of whose members are
+Kuratowski ordered pairs ⟨n,p⟩={{n},{n,p}} with n ∈ D, and for every
+n ∈ D exactly one p satisfies ⟨n,p⟩ ∈ g. Function-value notation g(n)=p
+abbreviates this graph relation. The function graphs e and P are existentially
+quantified together in the hierarchy sentence; their names are not symbols of
+the language. Every use of function-value notation below is eliminable by
+quantification over the unique values.
+
+Define Trans(t) as ∀a∀b ((a∈t ∧ b∈a) → b∈t). Write y ∈ Tc(x) for
+∀t ((Trans(t) ∧ x⊆t) → y∈t), the strict transitive-closure membership
+relation. In the presence of a least transitive set containing all members
+of x, it is exactly membership in that set; it does not include x
+reflexively. Define H(x) as ∃n∈ω (x∈P(n)), and H⁺(x) as
+∃n∈ω⁺ (x∈P(n)).
+
+## Axioms
+
+### Ambient axioms
+
+1. **Set extensionality.** ∀x∀y ((Set(x) ∧ Set(y) ∧ ∀u(u∈x ↔ u∈y)) → x=y).
+2. **Nonempty objects are sets.** ∀x (NE(x) → Set(x)).
+3. **Empty set.** ∃z (Set(z) ∧ ¬NE(z)). Uniqueness follows from axiom 1.
+4. **Pairing.** ∀a∀b∃c (Set(c) ∧ ∀x(x∈c ↔ (x=a ∨ x=b))).
+5. **Union.** ∀a∃b (Set(b) ∧ ∀x(x∈b ↔ ∃y(y∈a ∧ x∈y))).
+6. **Power set (raw membership-subset convention).** ∀a∃b (Set(b) ∧
+   ∀x(x∈b ↔ x⊆a)). Alternatively a set-only power is obtained by
+   separating the sets from b.
+7. **Infinity.** There is a set inductive over ∅.
+8. **Foundation.** ∀a (NE(a) → ∃b(b∈a ∧ ∀x(x∈b → x∉a))).
+9. **Separation schema.** For each formula φ(x,v) in the language
+   (∈,=,Set), with finite tuple of parameters v, universally close
+   ∀a∃b (Set(b) ∧ ∀x(x∈b ↔ (x∈a ∧ φ(x,v)))).
+10. **Replacement schema.** For each formula φ(x,y,v) in the same
+    language, universally close
+    ∀a ((∀x∈a ∃!y φ(x,y,v)) →
+    ∃b (Set(b) ∧ ∀y(y∈b ↔ ∃x(x∈a ∧ φ(x,y,v)))).
+
+### Hierarchy axioms
+
+The following seven clauses hold jointly for two internally existing
+set-coded functions e and P.
+
+11. **Distinct empty markers.** e has domain ω⁺;
+    ∀n∈ω⁺ ¬NE(e(n)); ∀n,m∈ω⁺ (e(n)=e(m) → n=m).
+12. **Exhaustion of urelements.** ∀x (¬Set(x) → ∃n∈ω⁺ x=e(n)).
+13. **Ascending successor powers.** P has domain ω; for every n∈ω,
+    ∀x (x∈P(n+1) ↔ ((NE(x) ∧ x⊆P(n)) ∨ x=e(n+1))).
+14. **Global injectivity and tierwise surjectivity.** F is injective on
+    the entire universe, and every object in a successor tier has a preimage
+    in the preceding tier:
+
+    $$
+    \forall x\,\forall y\;(F(x)=F(y)\rightarrow x=y),
+    $$
+
+    $$
+    \forall n\in\omega\;\forall y\in P(n+1)\;
+    \exists x\in P(n)\;(F(x)=y).
+    $$
+
+    No forward-range condition or global surjectivity is postulated.
+
+15. **Outside identity.** ∀x (¬H(x) → F(x)=x).
+16. **Positive-tier coherence.** ∀x (H⁺(x) →
+    ∀u (u∈F(x) ↔ ∃v(v∈x ∧ F(v)=u))).
+    This is the precise meaning of F(x)=F[x], without an assumption
+    that F is a set or that Replacement applies to it.
+17. **Transitive exclusion.** ∀n∈ω ∀x∀y
+    ((x∈P(n) ∧ y∈Tc(x)) → y∉P(n)).
+    The conclusion is y∉P(n), not merely y∉x.
+
+The Lean normalization uses the original pure finite ambient sentences for
+empty, pair, union, power, infinity and foundation; the sethood of a
+nonempty output follows from axiom 2 and every empty output can be replaced
+by ∅. The designated ∅ and least inductive set are explicitly bound in the
+single hierarchy sentence with their defining conditions. In particular
+the Infinity condition is over the designated empty set, not an arbitrary
+memberless object. The two schemata explicitly require a set output and
+range over a recursive pure-formula grammar including Set, excluding F.
+
+## Derived facts and equivalence
+
+**Derived pairwise disjointness.** This does not use any axiom about F.
+First, any object of P(0) is propagated along the hierarchy by successive
+singletons, using internal induction on an explicitly pure membership
+formula. If that object also belonged to a positive tier, its strict
+descendant occurrence in that tier would contradict transitive exclusion.
+For arbitrary tiers, induct on the first index n with the second index m
+universally quantified in the induction formula. For two positive tiers,
+a common nonempty object has a member in both predecessor tiers, so
+the induction hypothesis makes the predecessors equal, and uniqueness
+of their successor makes the indices equal. A common memberless object
+is both designated markers, so marker injectivity makes the indices equal.
+The case of the initial tier was proved separately. This covers all
+internal naturals, standard or nonstandard, and uses no induction with F.
+
+**Equivalence of Axiom 14.** Let x∈P(n). Global injectivity and outside
+identity force F(x) to be hierarchical: if F(x) were outside, it would be
+fixed by F and injectivity would imply F(x)=x. Choose m with F(x)∈P(m).
+The singleton {x} lies in P(n+1); coherence gives F({x})={F(x)}∈P(m+1).
+Tierwise surjectivity supplies a preimage of {F(x)} in P(m), and global
+injectivity identifies that preimage with {x}. By derived disjointness,
+m=n+1. Thus the former forward-range law follows, and the former
+tierwise injectivity and surjectivity hold. Conversely, under the
+previous tierwise bijectivity axiom, two hierarchical objects with equal
+images must come from the same tier: their images belong to successor
+tiers, which are disjoint, and successor is injective on the internal
+naturals by Foundation. Tierwise injectivity then identifies the objects.
+An outside object cannot share an image with a hierarchical object,
+and two outside objects are fixed. Hence global injectivity follows.
+
+* ∅ is outside every P(n); the marker e(n) is not a set, for all n∈ω⁺.
+* The urelements are exactly the range of e, hence e is bijective onto
+  the urelements.
+* Distinct tiers are pairwise disjoint, proved for all internal indices.
+* No separate tier-disjointness, nonset-marker or empty-set exclusion
+  axiom is assumed here.
+* A model of the earlier `InternalTCConsistency.Theory` expands on the
+  same carrier, with the same membership and F, by defining
+  Set(x) iff NE(x) or x=z, for its designated genuine empty object z.
+* Conversely, forgetting Set in any model of the present theory yields a
+  model of that exact previous theory. Its pure membership Separation
+  and Replacement instances follow from the new schemata.
+* The conversion of Set-formulas to membership formulas substitutes
+  NE(x) ∨ x=z capture-freely with z as an additional parameter.
+
+The key lemma uses Foundation and internal induction: any base object's
+memberless descendant must be z, since a marker descendant would propagate
+by singletons to its own tier and violate transitive exclusion. Surjectivity
+onto the first marker and a singleton shows that the base has two distinct
+objects, so one differs from z. This gives strict z-descendance in the
+base, and propagates strictly to each positive tier, proving z cannot belong
+to any tier. Tierwise injectivity follows from preservation of membership
+into singletons; direct-image coherence follows using the two successive
+tier maps. Conversely direct-image coherence and injectivity give adjacent
+membership preservation.
+
+## Lean verification
+
+The current literal first-order theory is
+`StrictHomogeneity.RealEmpty.InternalSetGlobal.Theory`
+in `StrictHomogeneity/InternalSetGlobal.lean`. Its hierarchy sentence
+uses unrestricted global injectivity and restricted tierwise surjectivity
+instead of the compact unique-existence clause. All other axioms are
+unchanged. The old theory modules are retained for comparison.
+
+Main theorems (in the namespace `InternalSetGlobal`):
+
+- `base_disjoint`: base tier disjoint from every positive tier.
+- `tier_disjoint`: pairwise disjointness over all internal indices, in
+  the shift-free PowerCore fragment, using pure membership induction.
+- `global_forward`: forward range derived from the revised axioms.
+- `direct_global_injective`: global injectivity derived from the former
+  tierwise bijectivity presentation.
+- `eval_global_hierarchy`: semantics of the exact new FO sentence.
+- `models_iff`, `compact_models_iff`: model-by-model equivalence with
+  both earlier Set-predicate theories on the identical structure.
+- `model_tier_disjoint`: disjointness in every model of the new literal theory.
+- `global_classification`: retained emptiness and urelement classification.
+- `satisfiable_iff`, `compact_satisfiable_iff`, `tc_satisfiable_iff`:
+  equivalence of satisfiability with the earlier theories.
+- `boffa_to_global`: satisfiability of Boffa-ZF implies satisfiability
+  of the new literal theory via the previous consistency proof.
+
+Lean 4.24.0, mathlib v4.24.0. See
+`verification/InternalSetGlobal.log` and
+`verification/SET-GLOBAL-VERIFICATION.md`. The new module, extended
+aggregate and endpoint audit are checked with `--trust=0`. The inherited
+verification workflow includes them. The syntactic consistency corollary
+uses ordinary first-order soundness and completeness. This is not a new
+proof that every arbitrary model of the weakened TC theory interprets NF.

@@ -1,0 +1,33 @@
+'StrictHomogeneity.RealEmpty.InternalSetGlobal.base_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalSetGlobal.tier_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalSetGlobal.global_forward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalSetGlobal.direct_global_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalSetGlobal.eval_global_hierarchy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalSetGlobal.models_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalSetGlobal.compact_models_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalSetGlobal.model_tier_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalSetGlobal.global_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalSetGlobal.satisfiable_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalSetGlobal.compact_satisfiable_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalSetGlobal.tc_satisfiable_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StrictHomogeneity.RealEmpty.InternalSetGlobal.boffa_to_global' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

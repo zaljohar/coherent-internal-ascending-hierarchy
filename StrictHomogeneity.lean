@@ -14,3 +14,6 @@ import StrictHomogeneity.InternalSimpleFO
 import StrictHomogeneity.InternalTCObstruction
 
 import StrictHomogeneity.InternalTCConsistency
+import StrictHomogeneity.InternalSetSimplified
+import StrictHomogeneity.InternalSetCompact
+import StrictHomogeneity.InternalSetGlobal

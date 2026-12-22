@@ -86,3 +86,6 @@ RankSemantics
 InternalSimpleFO
 InternalTCObstruction
 InternalTCConsistency
+InternalSetSimplified
+InternalSetCompact
+InternalSetGlobal
