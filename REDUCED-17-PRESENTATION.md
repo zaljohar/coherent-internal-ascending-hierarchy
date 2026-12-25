@@ -29,9 +29,9 @@ sets of least rank; equinumerosity is witnessed by an internal set-coded
 bijection. Separation and Replacement do not include j.
 
 $$
-\operatorname{Con}(\mathsf{Boffa\text{-}ZF})
-\Longrightarrow \operatorname{Con}(\mathsf H_F)
-\Longrightarrow \operatorname{Con}(\mathsf{NF}).
+\mathrm{Con}(\mathsf{Boffa\text{-}ZF})
+\Longrightarrow \mathrm{Con}(\mathsf H_F)
+\Longrightarrow \mathrm{Con}(\mathsf{NF}).
 $$
 
 The Lean endpoints prove first-order satisfiability implications.

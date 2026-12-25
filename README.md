@@ -22,17 +22,17 @@ All the following expressions abbreviate first-order formulas; they are not new 
 
 | Abbreviation | Definition |
 | --- | --- |
-| Nonemptiness: $\operatorname{NE}(x)$ | $\exists t\,(t\in x)$ |
-| Subset: $\operatorname{Sub}(x,y)$, also $x\subseteq y$ | $\forall t\,(t\in x\to t\in y)$ |
-| Successor: $\operatorname{Succ}(x,y)$ | $\forall t\,(t\in y\leftrightarrow(t\in x\lor t=x))$ |
-| Inductivity: $\operatorname{Ind}_z(a)$ | $z\in a\land\forall x(x\in a\to\exists y(y\in a\land\operatorname{Succ}(x,y)))$ |
-| Pair: $\operatorname{Pair}(t,x,y)$ | $\forall u\,(u\in t\leftrightarrow(u=x\lor u=y))$ |
-| Ordered pair: $\operatorname{Ord}(t,x,y)$ | $\exists a\exists b\,(\operatorname{Pair}(a,x,x)\land\operatorname{Pair}(b,x,y)\land\operatorname{Pair}(t,a,b))$ |
-| Graph evaluation: $\operatorname{Edge}(k,x,y)$ | $\exists t\,(\operatorname{Ord}(t,x,y)\land t\in k)$ |
-| Transitivity: $\operatorname{Trans}(t)$ | $\forall a\forall b\,((a\in t\land b\in a)\to b\in t)$ |
-| Strict descent: $\operatorname{Desc}(y,x)$ | $\forall t\,((\operatorname{Trans}(t)\land\operatorname{Sub}(x,t))\to y\in t)$ |
+| Nonemptiness: $\mathrm{NE}(x)$ | $\exists t\,(t\in x)$ |
+| Subset: $\mathrm{Sub}(x,y)$, also $x\subseteq y$ | $\forall t\,(t\in x\to t\in y)$ |
+| Successor: $\mathrm{Succ}(x,y)$ | $\forall t\,(t\in y\leftrightarrow(t\in x\lor t=x))$ |
+| Inductivity: $\mathrm{Ind}_z(a)$ | $z\in a\land\forall x(x\in a\to\exists y(y\in a\land\mathrm{Succ}(x,y)))$ |
+| Pair: $\mathrm{Pair}(t,x,y)$ | $\forall u\,(u\in t\leftrightarrow(u=x\lor u=y))$ |
+| Ordered pair: $\mathrm{Ord}(t,x,y)$ | $\exists a\exists b\,(\mathrm{Pair}(a,x,x)\land\mathrm{Pair}(b,x,y)\land\mathrm{Pair}(t,a,b))$ |
+| Graph evaluation: $\mathrm{Edge}(k,x,y)$ | $\exists t\,(\mathrm{Ord}(t,x,y)\land t\in k)$ |
+| Transitivity: $\mathrm{Trans}(t)$ | $\forall a\forall b\,((a\in t\land b\in a)\to b\in t)$ |
+| Strict descent: $\mathrm{Desc}(y,x)$ | $\forall t\,((\mathrm{Trans}(t)\land\mathrm{Sub}(x,t))\to y\in t)$ |
 
-The predicate `Desc` expresses membership in every transitive set containing all members of $x$. Where the transitive closure $\operatorname{TC}(x)$ exists, it is precisely the predicate $y\in\operatorname{TC}(x)$. This definition does not add a primitive transitive-closure operation or a separate transitive-closure existence axiom.
+The predicate `Desc` expresses membership in every transitive set containing all members of $x$. Where the transitive closure $\mathrm{TC}(x)$ exists, it is precisely the predicate $y\in\mathrm{TC}(x)$. This definition does not add a primitive transitive-closure operation or a separate transitive-closure existence axiom.
 
 For four variables $z,w,g,h$, define:
 
@@ -40,8 +40,8 @@ $$
 \begin{aligned}
 I(n)&\;\equiv\; n\in w,\\
 J(n)&\;\equiv\; I(n)\land n\ne z,\\
-P_g(n,p)&\;\equiv\;\operatorname{Edge}(g,n,p),\\
-E_h(n,e)&\;\equiv\;\operatorname{Edge}(h,n,e).
+P_g(n,p)&\;\equiv\;\mathrm{Edge}(g,n,p),\\
+E_h(n,e)&\;\equiv\;\mathrm{Edge}(h,n,e).
 \end{aligned}
 $$
 
@@ -55,14 +55,14 @@ Multiple quantified variables denote nested quantifiers. Bounded quantifiers are
 
 $$
 \forall x\forall y\left[
-(\operatorname{NE}(x)\land\forall t(t\in x\leftrightarrow t\in y))
+(\mathrm{NE}(x)\land\forall t(t\in x\leftrightarrow t\in y))
 \to x=y\right].
 $$
 
 **Axiom 2 — Empty Object.** There exists a memberless object.
 
 $$
-\exists x\,\neg\operatorname{NE}(x).
+\exists x\,\neg\mathrm{NE}(x).
 $$
 
 **Axiom 3 — Pairing.** For any two objects there is a set containing exactly those objects.
@@ -83,22 +83,22 @@ $$
 
 $$
 \forall a\exists b\forall x\,
-(x\in b\leftrightarrow\operatorname{Sub}(x,a)).
+(x\in b\leftrightarrow\mathrm{Sub}(x,a)).
 $$
 
 **Axiom 6 — Infinity.** There exists a set containing a memberless object and closed under successor.
 
 $$
 \exists a\left[
-\exists e(\neg\operatorname{NE}(e)\land e\in a)
-\land\forall x(x\in a\to\exists y(y\in a\land\operatorname{Succ}(x,y)))
+\exists e(\neg\mathrm{NE}(e)\land e\in a)
+\land\forall x(x\in a\to\exists y(y\in a\land\mathrm{Succ}(x,y)))
 \right].
 $$
 
 **Axiom 7 — Foundation.** Every nonempty set has a membership-minimal element.
 
 $$
-\forall a\left[\operatorname{NE}(a)\to
+\forall a\left[\mathrm{NE}(a)\to
 \exists y(y\in a\land\forall t(t\in y\to t\notin a))\right].
 $$
 
@@ -138,7 +138,7 @@ Here $z$ is the distinguished genuine empty set, $w$ is its least inductive set,
 The chosen zero is memberless.
 
 $$
-\neg\operatorname{NE}(z).
+\neg\mathrm{NE}(z).
 $$
 
 ### 10.2 (C2) — Inductivity
@@ -146,7 +146,7 @@ $$
 The chosen index set is inductive.
 
 $$
-\operatorname{Ind}_z(w).
+\mathrm{Ind}_z(w).
 $$
 
 ### 10.3 (C3) — Least Inductive Set
@@ -154,7 +154,7 @@ $$
 The index set is contained in every inductive set based on the chosen zero.
 
 $$
-\forall a(\operatorname{Ind}_z(a)\to\operatorname{Sub}(w,a)).
+\forall a(\mathrm{Ind}_z(a)\to\mathrm{Sub}(w,a)).
 $$
 
 ### 10.4 (C4) — Tier Graph Domain
@@ -162,7 +162,7 @@ $$
 Every entry of the tier graph is an ordered pair whose first coordinate is an internal natural number.
 
 $$
-\forall t(t\in g\to\exists n\exists p(I(n)\land\operatorname{Ord}(t,n,p))).
+\forall t(t\in g\to\exists n\exists p(I(n)\land\mathrm{Ord}(t,n,p))).
 $$
 
 ### 10.5 (C5) — Empty-Object Graph Domain
@@ -170,7 +170,7 @@ $$
 Every entry of the empty-object graph is an ordered pair whose first coordinate is a positive internal natural number.
 
 $$
-\forall t(t\in h\to\exists n\exists e(J(n)\land\operatorname{Ord}(t,n,e))).
+\forall t(t\in h\to\exists n\exists e(J(n)\land\mathrm{Ord}(t,n,e))).
 $$
 
 ### 10.6 (C6) — Tier Existence and Uniqueness
@@ -194,7 +194,7 @@ $$
 Each designated empty object is memberless.
 
 $$
-\forall n\forall e((J(n)\land E_h(n,e))\to\neg\operatorname{NE}(e)).
+\forall n\forall e((J(n)\land E_h(n,e))\to\neg\mathrm{NE}(e)).
 $$
 
 ### 10.9 (C9) — Distinct Empty Objects
@@ -212,18 +212,18 @@ No strict descendant of an element of a tier is an element of that same tier.
 
 $$
 \boxed{\forall n\forall p\forall x\forall y\,
-((I(n)\land P_g(n,p)\land x\in p\land\operatorname{Desc}(y,x))
+((I(n)\land P_g(n,p)\land x\in p\land\mathrm{Desc}(y,x))
 \to y\notin p).}
 $$
 
-In functional notation, this says that if $x\in P(n)$ and $y\in\operatorname{TC}(x)$, then $y\notin P(n)$, wherever the transitive closure exists. The actual axiom uses the formula $\operatorname{Desc}$ defined in Section 2.
+In functional notation, this says that if $x\in P(n)$ and $y\in\mathrm{TC}(x)$, then $y\notin P(n)$, wherever the transitive closure exists. The actual axiom uses the formula $\mathrm{Desc}$ defined in Section 2.
 
 ### 10.11 (C11) — Exhaustion of Memberless Objects
 
 Every memberless object is either the genuine empty set or one of the designated positive-tier urelements.
 
 $$
-\forall x\bigl(\neg\operatorname{NE}(x)\to
+\forall x\bigl(\neg\mathrm{NE}(x)\to
 (x=z\lor\exists n(J(n)\land E_h(n,x)))\bigr).
 $$
 
@@ -255,7 +255,7 @@ Define the common guard:
 
 $$
 \begin{aligned}
-T(n,m,p,q,e)\;\equiv\;&I(n)\land I(m)\land\operatorname{Succ}(n,m)\\
+T(n,m,p,q,e)\;\equiv\;&I(n)\land I(m)\land\mathrm{Succ}(n,m)\\
 &\land P_g(n,p)\land P_g(m,q)\land E_h(m,e).
 \end{aligned}
 $$
@@ -273,7 +273,7 @@ where the four guarded consequents are:
 
 $$
 \forall y\,(y\in q\leftrightarrow
-((\operatorname{NE}(y)\land\operatorname{Sub}(y,p))\lor y=e)).
+((\mathrm{NE}(y)\land\mathrm{Sub}(y,p))\lor y=e)).
 $$
 
 **B2 — Forward shift.** Every element of the preceding tier is sent into the next tier.
@@ -316,8 +316,8 @@ The current Lean endpoints are in the namespace `StrictHomogeneity.RealEmpty.Int
 Thus ordinary first-order completeness gives the relative consistency implication
 
 $$
-\operatorname{Con}(\mathsf{Boffa\text{-}ZF})
-\Longrightarrow \operatorname{Con}(\mathsf{H_{TC}}).
+\mathrm{Con}(\mathsf{Boffa\text{-}ZF})
+\Longrightarrow \mathrm{Con}(\mathsf{H_{TC}}).
 $$
 
 The same construction gives an NF model on the members of the initial tier, with interpreted membership
