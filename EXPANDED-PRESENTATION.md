@@ -13,9 +13,9 @@ The indexing is internal: the tier and empty-object assignments have actual set-
 In ordinary first-order metatheory,
 
 \[
-\operatorname{Con}(\mathsf{Boffa\text{-}ZF})
-\Longrightarrow \operatorname{Con}(\mathsf H)
-\Longrightarrow \operatorname{Con}(\mathsf{NF}).
+\mathrm{Con}(\mathsf{Boffa\text{-}ZF})
+\Longrightarrow \mathrm{Con}(\mathsf H)
+\Longrightarrow \mathrm{Con}(\mathsf{NF}).
 \]
 
 Here H is the exact internally indexed theory defined in
@@ -32,8 +32,8 @@ membership preservation in both directions, and the Scott-cardinal shift:
 
 \[
 \exists\kappa\,\exists a\,
-(a\in\kappa\land\kappa=\operatorname{Sc}(a)
-\land j(\kappa)=\operatorname{Sc}(\mathcal P(a))).
+(a\in\kappa\land\kappa=\mathrm{Sc}(a)
+\land j(\kappa)=\mathrm{Sc}(\mathcal P(a))).
 \]
 
 Here Sc(a) is the Scott cardinal of a: the set of all sets equinumerous
